@@ -14,10 +14,11 @@ import type { ItemVenta, ProductoVenta } from '../types/ventas';
 import type { ResumenCaja } from '../types/caja';
 import { Link } from 'react-router-dom';
 import { fechaPeru } from '../lib/formato';
+import { generarUuid } from '../lib/uuid';
 
 interface Cliente { id_cliente: number; nombre_razon_social: string }
 interface Almacen { id_almacen: number; nombre: string }
-const nuevoNumero = () => `VTA-${crypto.randomUUID().replaceAll('-', '').slice(0, 24)}`;
+const nuevoNumero = () => `VTA-${generarUuid().replaceAll('-', '').slice(0, 24)}`;
 
 export default function NuevaVenta() {
   const activeUser = useAuthStore(state => state.user);

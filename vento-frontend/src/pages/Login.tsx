@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { api } from "../lib/axios";
 import { apiError } from '../lib/apiError';
 import { useAuthStore } from "../store/authStore";
@@ -50,7 +50,7 @@ export default function Login() {
             {/* Attempting to load physical logo, fallback to CSS Logo */}
             <div className="relative flex items-center gap-3 bg-white/10 p-3 rounded-2xl backdrop-blur-sm border border-white/20 shadow-lg">
                 <img 
-                src="vento-frontend/dist/images/logo.png" 
+                src="/images/logo.png" 
                 alt="Vento Logo" 
                 className="h-10 w-auto object-contain brightness-0 invert"
                 onError={(e) => {

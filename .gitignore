@@ -1,0 +1,34 @@
+# Entornos y secretos
+.env
+.env.*
+!.env.example
+.jwt-secret
+
+# Python / Backend
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+vento-backend/uploads/
+
+# Node / Frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
+.vite/
+
+# Documentación académica y archivos internos (no código)
+informe-final/
+PROJECT_STATUS.md
+BD vento/*.md
+
+# Herramientas internas / IDE / OS
+.github/modernize/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

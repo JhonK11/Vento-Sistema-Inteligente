@@ -1,7 +1,7 @@
-﻿import pymysql
+﻿from database import engine
 
 try:
-    conn = pymysql.connect(host='localhost', user='root', password='nikobrenda232', database='vento')
+    conn = engine.raw_connection()
     cursor = conn.cursor()
 
     cursor.execute('DROP PROCEDURE IF EXISTS sp_registrar_compra')

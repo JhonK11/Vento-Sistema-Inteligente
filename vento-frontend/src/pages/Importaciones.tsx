@@ -125,13 +125,15 @@ export default function Importaciones() {
         throw new Error("Complete los campos requeridos y agregue al menos un producto.");
       }
       
-      const idUsuarioSeguro = Number(user?.id_usuario || 1);
-      
+      if (!user?.id_usuario) {
+        throw new Error("Sesión inválida. Vuelva a iniciar sesión.");
+      }
+
       const payload = {
         id_proveedor: Number(proveedorId),
         numero_compra: numeroCompra,
         id_almacen_destino: Number(almacenId),
-        id_usuario: idUsuarioSeguro,
+        id_usuario: Number(user.id_usuario),
         moneda,
         tipo_cambio: tipoCambio,
         descuento: 0,

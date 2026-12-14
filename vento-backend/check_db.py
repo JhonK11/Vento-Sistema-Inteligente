@@ -1,7 +1,8 @@
 
-import pymysql
-conn = pymysql.connect(host='localhost',user='root',password='nikobrenda232',database='vento')
-cur = conn.cursor()
-cur.execute('SHOW TABLES;')
-print([r[0] for r in cur.fetchall()])
+from sqlalchemy import text
+from database import engine
+
+with engine.connect() as conn:
+    tables = [r[0] for r in conn.execute(text("SHOW TABLES;")).fetchall()]
+    print(tables)
 

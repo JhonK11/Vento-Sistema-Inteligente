@@ -5,6 +5,7 @@ import { Banknote, ClipboardCheck, LockKeyhole, Plus, RefreshCw, ShoppingCart } 
 import { api } from '../lib/axios';
 import { apiError } from '../lib/apiError';
 import { fechaPeru, soles } from '../lib/formato';
+import { generarUuid } from '../lib/uuid';
 import { useAuthStore } from '../store/authStore';
 import { useUIStore } from '../store/uiStore';
 import type { PaginaTurnos, ResumenCaja, TurnoCaja } from '../types/caja';
@@ -21,7 +22,7 @@ export default function Caja() {
   const [tipo, setTipo] = useState<'INGRESO' | 'RETIRO'>('RETIRO');
   const [monto, setMonto] = useState('');
   const [motivo, setMotivo] = useState('');
-  const [referencia, setReferencia] = useState(() => crypto.randomUUID());
+  const [referencia, setReferencia] = useState(() => generarUuid());
   const [contado, setContado] = useState('');
   const [notaCierre, setNotaCierre] = useState('');
   const [seleccion, setSeleccion] = useState<number | null>(null);
@@ -62,7 +63,7 @@ export default function Caja() {
   };
   const mover = (event: React.FormEvent) => {
     event.preventDefault();
-    void ejecutar(() => api.post(`/caja/turnos/${tid}/movimientos`, { tipo, monto, motivo, referencia }), 'Movimiento registrado.', () => { setMonto(''); setMotivo(''); setReferencia(crypto.randomUUID()); });
+    void ejecutar(() => api.post(`/caja/turnos/${tid}/movimientos`, { tipo, monto, motivo, referencia }), 'Movimiento registrado.', () => { setMonto(''); setMotivo(''); setReferencia(generarUuid()); });
   };
   const cerrar = (event: React.FormEvent) => {
     event.preventDefault();
@@ -71,7 +72,7 @@ export default function Caja() {
         'Turno cerrado y arqueo guardado.', () => { setSeleccion(tid || null); setContado(''); setNotaCierre(''); });
     });
   };
-  const elegir = (turno: TurnoCaja) => { setSeleccion(turno.id_turno); setContado(''); setNotaCierre(''); setMonto(''); setMotivo(''); setReferencia(crypto.randomUUID()); };
+  const elegir = (turno: TurnoCaja) => { setSeleccion(turno.id_turno); setContado(''); setNotaCierre(''); setMonto(''); setMotivo(''); setReferencia(generarUuid()); };
 
   return <div className="mx-auto max-w-7xl space-y-6">
     <div className="flex flex-wrap items-center justify-between gap-3">
@@ -113,10 +114,10 @@ export default function Caja() {
           <h3 className="text-sm font-bold text-slate-800">Registrar ingreso o retiro</h3>
           <fieldset disabled={ocupado} className="space-y-3">
             <div className="flex gap-2">
-              <select aria-label="Tipo de movimiento" value={tipo} onChange={e => { setTipo(e.target.value as 'INGRESO' | 'RETIRO'); setReferencia(crypto.randomUUID()); }} className="rounded-lg border border-slate-300 bg-white p-2 text-sm"><option value="RETIRO">Retiro</option><option value="INGRESO">Ingreso</option></select>
-              <input aria-label="Monto del movimiento" required type="number" min="0.01" step="0.01" value={monto} onChange={e => { setMonto(e.target.value); setReferencia(crypto.randomUUID()); }} placeholder="Monto S/" className="min-w-0 flex-1 rounded-lg border border-slate-300 p-2 text-sm" />
+              <select aria-label="Tipo de movimiento" value={tipo} onChange={e => { setTipo(e.target.value as 'INGRESO' | 'RETIRO'); setReferencia(generarUuid()); }} className="rounded-lg border border-slate-300 bg-white p-2 text-sm"><option value="RETIRO">Retiro</option><option value="INGRESO">Ingreso</option></select>
+              <input aria-label="Monto del movimiento" required type="number" min="0.01" step="0.01" value={monto} onChange={e => { setMonto(e.target.value); setReferencia(generarUuid()); }} placeholder="Monto S/" className="min-w-0 flex-1 rounded-lg border border-slate-300 p-2 text-sm" />
             </div>
-            <input aria-label="Motivo del movimiento" required minLength={3} maxLength={250} value={motivo} onChange={e => { setMotivo(e.target.value); setReferencia(crypto.randomUUID()); }} placeholder="Motivo obligatorio" className="w-full rounded-lg border border-slate-300 p-2 text-sm" />
+            <input aria-label="Motivo del movimiento" required minLength={3} maxLength={250} value={motivo} onChange={e => { setMotivo(e.target.value); setReferencia(generarUuid()); }} placeholder="Motivo obligatorio" className="w-full rounded-lg border border-slate-300 p-2 text-sm" />
             <button className="rounded-lg border border-blue-200 bg-blue-50 px-4 py-2 text-sm font-bold text-blue-700">Registrar movimiento</button>
           </fieldset>
         </form>

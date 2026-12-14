@@ -1,13 +1,18 @@
 import os
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
 try:
     from dotenv import load_dotenv
-    load_dotenv()
+    load_dotenv(BASE_DIR / ".env")
 except ImportError:
     pass
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
+from sqlalchemy import text
+from database import engine
 from services.imagenes import IMAGE_DIR
 from fastapi.exceptions import RequestValidationError
 from starlette.exceptions import HTTPException as StarletteHTTPException
@@ -19,10 +24,14 @@ app = FastAPI(title="Vento API", description="API robusta para el sistema VENTO"
 IMAGE_DIR.mkdir(parents=True, exist_ok=True)
 app.mount('/media/productos', StaticFiles(directory=str(IMAGE_DIR), check_dir=False), name='imagenes-productos')
 
-# Configuracion de CORS
+# Configuracion de CORS (local, red LAN y Tailscale)
+DEFAULT_CORS_ORIGINS = "http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000"
+DEFAULT_CORS_REGEX = r"^https?://(localhost|127\.0\.0\.1|10\.\d{1,3}\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2\d|3[0-1])\.\d{1,3}\.\d{1,3}|100\.\d{1,3}\.\d{1,3}\.\d{1,3})(:\d+)?$"
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=os.getenv("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000").split(","), 
+    allow_origins=[o.strip() for o in os.getenv("CORS_ORIGINS", DEFAULT_CORS_ORIGINS).split(",") if o.strip()],
+    allow_origin_regex=os.getenv("CORS_ORIGIN_REGEX", DEFAULT_CORS_REGEX),
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -86,7 +95,23 @@ async def generic_exception_handler(request: Request, exc: Exception):
 
 @app.get("/api/health")
 def health_check():
-    return {"status": "ok", "message": "API de Vento ejecutandose correctamente con MySQL y Routers"}
+    try:
+        with engine.connect() as conn:
+            conn.execute(text("SELECT 1"))
+        return {
+            "status": "ok",
+            "database": "connected",
+            "message": "API de Vento ejecutandose correctamente con MySQL y Routers",
+        }
+    except Exception as exc:
+        return JSONResponse(
+            status_code=503,
+            content={
+                "status": "error",
+                "database": "disconnected",
+                "detail": f"No se pudo conectar a MySQL: {exc}",
+            },
+        )
 
 # Registrar los Routers
 app.include_router(auth.router)
