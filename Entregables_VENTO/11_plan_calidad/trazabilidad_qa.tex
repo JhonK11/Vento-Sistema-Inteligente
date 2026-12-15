@@ -1,0 +1,254 @@
+\documentclass[11pt, a4paper]{article}
+
+% ==============================================================================
+% PREÁMBULO: Requiere paquetes_unificados.tex en el mismo directorio
+% ==============================================================================
+\input{paquetes_unificados}
+
+\geometry{left=1.9cm, right=1.9cm, top=2.5cm, bottom=2.3cm, headheight=18pt}
+
+% Colores semánticos complementarios
+\definecolor{grisFondo}{RGB}{248, 250, 252}
+\definecolor{verdeExito}{RGB}{16, 185, 129}
+\definecolor{ambarAlerta}{RGB}{217, 119, 6}
+\definecolor{rojoCritico}{RGB}{220, 38, 38}
+
+\setlength{\emergencystretch}{3em}
+
+\fancyhf{}
+\fancyhead[L]{\footnotesize\textcolor{grisTexto}{\textbf{VENTO} --- Matriz de Trazabilidad (RTM) y Reporte de Pruebas QA}}
+\fancyhead[C]{\footnotesize\textcolor{grisTexto}{FINESI --- UNA Puno}}
+\fancyhead[R]{\footnotesize\textcolor{grisTexto}{EST315 $\cdot$ Gestión de Calidad (PMBOK 8.2 / 8.3)}}
+\fancyfoot[L]{\footnotesize\textcolor{grisTexto}{Comercial Qori Import S.A.C. $\cdot$ El Capibarismo}}
+\fancyfoot[C]{\footnotesize\textbf{\textcolor{azulUNA}{\thepage}}}
+\fancyfoot[R]{\footnotesize\textcolor{grisTexto}{Corte de Auditoría QA: 13/11/2026}}
+
+\begin{document}
+
+% ==============================================================================
+% PORTADA DEL INFORME DE CALIDAD Y TRAZABILIDAD (QA)
+% ==============================================================================
+\begin{titlepage}
+    \thispagestyle{empty}
+    \begin{center}
+        \vspace*{0.2cm}
+        {\LARGE\bfseries\textcolor{azulUNA}{UNIVERSIDAD NACIONAL DEL ALTIPLANO}}\\[0.2cm]
+        {\large\bfseries\textcolor{grisTexto}{FACULTAD DE INGENIERÍA ESTADÍSTICA E INFORMÁTICA}}\\[0.15cm]
+        {\normalsize\itshape\textcolor{grisTexto}{Escuela Profesional de Ingeniería Estadística e Informática}}\\[0.45cm]
+
+        \textcolor{azulClaro}{\rule{0.88\linewidth}{1.5pt}}\\[0.35cm]
+
+        {\normalsize\bfseries\textcolor{azulClaro}{CURSO: GESTIÓN DE PROYECTOS TICS (EST315) --- ASEGURAMIENTO Y CONTROL DE CALIDAD}}\\[0.3cm]
+
+        {\LARGE\bfseries\textcolor{azulUNA}{MATRIZ DE TRAZABILIDAD DE REQUISITOS (RTM)\\ Y REPORTE INTEGRAL DE PRUEBAS (QA)}}\\[0.2cm]
+        {\large\bfseries\textcolor{grisTexto}{Procesos 5.5, 8.2 y 8.3 del PMBOK $\cdot$ Normativa ISO/IEC 25010 $\cdot$ Pruebas Unitarias, Integración ACID, Precisión ARIMA y Auditoría de Seguridad}}\\[0.4cm]
+
+        \fcolorbox{azulUNA}{grisFondo}{%
+            \parbox{0.92\linewidth}{%
+                \centering\vspace{0.22cm}
+                {\Large\bfseries\textcolor{azulUNA}{SISTEMA INTELIGENTE VENTO (AUDITORÍA QA SEMANA 11)}}\\[0.12cm]
+                {\normalsize\textbf{Evidencia Reproducible: 48 Tests Unitarios Backend (\texttt{unittest}) + 8 Tests Monetarios Frontend (\texttt{node --test}) + Compilación Limpia TypeScript (\texttt{0 errores}) + 42 Casos Funcionales}}\\[0.12cm]
+                {\small\textcolor{grisTexto}{Cliente: \textbf{Comercial Qori Import S.A.C.} (Catálogo Real de 450 SKUs)}}\\
+                {\small\textcolor{grisTexto}{Sponsor: \textbf{Carlos Mendoza Rojas} --- Gerente General}}\\[0.08cm]
+                {\footnotesize\textbf{\textcolor{azulClaro}{Inicio del Proyecto: 04/09/2026 $\cdot$ Corte Actual QA (Puerta H4): 13/11/2026 $\cdot$ Cierre H6: 08/01/2027}}}
+                \vspace{0.22cm}
+            }%
+        }
+
+        \vfill
+
+        {\large\bfseries\textcolor{azulUNA}{EQUIPO DE CALIDAD E INGENIERÍA: ``EL CAPIBARISMO''}}\\[0.2cm]
+
+        \renewcommand{\arraystretch}{1.28}
+        \footnotesize
+        \begin{tabular}{|>{\bfseries\color{azulUNA}}p{4.5cm}|p{6.5cm}|p{3.2cm}|}
+            \hline
+            \rowcolor{azulUNA}
+            \textcolor{white}{\textbf{Integrante del Equipo}} & \textcolor{white}{\textbf{Rol en Aseguramiento y Control de Calidad (QA)}} & \textcolor{white}{\textbf{Periodo}} \\ \hline
+            Jhon Kenedy Chambi Chambi & Gestor de Calidad (QA), Diseño de Casos de Prueba, Auditoría de Riesgos y Pruebas UAT & 04/09/2026 -- Presente \\ \hline
+            Paul Edward Mamani Vilca & Especialista Técnico, Pruebas Unitarias Python/Node, Triggers ACID y Calibración ARIMA & 04/09/2026 -- Presente \\ \hline
+            Roy Anthony Quispe Alave & Project Manager (PM), Aprobador de Puertas de Calidad y Matriz de Trazabilidad (RTM) & 04/09/2026 -- Presente \\ \hline
+            Freddy Pancca Parillo & Analista de Alcance Inicial \textit{(Definición de criterios de aceptación F1--F2 hasta Sem. 8)} & 04/09/2026 -- 23/10/2026 \\ \hline
+        \end{tabular}
+        \normalsize
+
+        \vfill
+
+        \renewcommand{\arraystretch}{1.2}
+        \small
+        \begin{tabular}{>{\bfseries\color{azulUNA}}r p{9.6cm}}
+            Docente Revisor: & Ing. Renzo Apaza Cutipa \\
+            Estado de Compilación: & \texttt{tsc -b \&\& vite build} $\to$ \textbf{0 Errores} (1 advertencia menor ESLint en \texttt{Inventario.tsx}) \\
+            Tests Automatizados: & \textbf{56 / 56 Superados (100\,\%)} $\cdot$ Casos Funcionales Planificados: \textbf{42 (24 Críticos)} \\
+        \end{tabular}
+
+        \vspace{0.35cm}
+        \textcolor{azulClaro}{\rule{0.75\linewidth}{0.8pt}}\\[0.12cm]
+        {\normalsize\bfseries\textcolor{azulUNA}{Puno, Perú --- Noviembre 2026}}
+    \end{center}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ==============================================================================
+% SECCIÓN 1: ARQUITECTURA DE CALIDAD Y PIRÁMIDE DE PRUEBAS
+% ==============================================================================
+\section{Estrategia de Aseguramiento y Control de Calidad (PMBOK 8.2 y 8.3)}
+
+El plan de calidad de \textbf{VENTO} se fundamenta en la norma \textbf{ISO/IEC 25010} y en la verificación continua durante las sesiones de lunes, martes y viernes. Distingue estrictamente entre la \textbf{evidencia automatizada ya ejecutada en código al 13/11/2026} (Semana 11 / Puerta $H4$) y las \textbf{pruebas de estrés y aceptación final (UAT)} programadas para la Fase 6 (Puerta $H5$ del 11/12/2026).
+
+% --- GRÁFICO TIKZ: PIRÁMIDE DE PRUEBAS Y COBERTURA REAL ---
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=0.2cm,
+    level/.style={rectangle, rounded corners=3pt, draw=azulUNA, thick, align=center, font=\sffamily\scriptsize},
+    badge/.style={rectangle, rounded corners=2pt, fill=azulUNA, text=white, font=\sffamily\tiny\bfseries, inner sep=3pt}
+]
+    % Base: Pruebas Unitarias y Tipado
+    \node[level, fill=verdeExito!15, draw=verdeExito!85!black, minimum width=12.5cm, minimum height=1.1cm] (l1) at (0,0) {
+        \textbf{\color{azulUNA}NIVEL 1: PRUEBAS UNITARIAS AUTOMATIZADAS Y TIPADO ESTÁTICO (EJECUTADO AL 100\%)}\\
+        Backend: \textbf{48 tests superados} (\texttt{unittest discover tests}) $\cdot$ Frontend: \textbf{8 tests monetarios/caja} (\texttt{node --test}) $\cdot$ TypeScript: \textbf{0 errores} (\texttt{tsc -b})
+    };
+
+    % Nivel 2: Pruebas de Integración BD y Contratos API
+    \node[level, fill=azulClaro!12, draw=azulClaro, minimum width=10.2cm, minimum height=1.1cm] (l2) at (0,1.3) {
+        \textbf{\color{azulUNA}NIVEL 2: INTEGRACIÓN TRANSACCIONAL ACID Y CONTRATOS API (EN CONSOLIDACIÓN H4)}\\
+        \textbf{9 Triggers MySQL 8.0.46} (\texttt{trg\_movinv\_before\_insert}) $\cdot$ \textbf{46 rutas FastAPI} $\cdot$ Pruebas de concurrencia \texttt{FOR UPDATE} y SHA-256
+    };
+
+    % Nivel 3: Pruebas Funcionales y Analíticas ARIMA
+    \node[level, fill=ambarAlerta!14, draw=ambarAlerta, minimum width=7.8cm, minimum height=1.1cm] (l3) at (0,2.6) {
+        \textbf{\color{azulUNA}NIVEL 3: BATERÍA FUNCIONAL DE 42 CASOS Y PRECISIÓN IA}\\
+        \textbf{24 casos críticos} por rol (RBAC) $\cdot$ Validación $\text{ARIMA}(1,1,1)$ con $\text{MAPE} \le 15\,\%$ y fallback $<28$ días
+    };
+
+    % Nivel 4: Seguridad RNF-04 y UAT
+    \node[level, fill=rojoCritico!12, draw=rojoCritico, minimum width=5.4cm, minimum height=1.1cm] (l4) at (0,3.9) {
+        \textbf{\color{azulUNA}NIVEL 4: SEGURIDAD Y UAT (GATE H5--H6)}\\
+        Remediación \texttt{DT-01..06} (\texttt{.env}) y UAT con 11 usuarios
+    };
+\end{tikzpicture}
+\caption{Pirámide de Pruebas de VENTO: Evidencia Reproducible en Código vs. Hitos de Certificación}
+\end{figure}
+
+% ==============================================================================
+% SECCIÓN 2: MATRIZ DE TRAZABILIDAD BIDIRECCIONAL DE REQUISITOS (RTM)
+% ==============================================================================
+\section{Matriz de Trazabilidad Bidireccional de Requisitos (RTM)}
+
+La siguiente matriz vincula cada requisito de negocio (\texttt{REQ-01} a \texttt{REQ-10} y \texttt{RNF-01} a \texttt{RNF-04}) con su paquete EDT, la implementación física en Base de Datos, Backend y Frontend, y los casos de prueba que lo certifican:
+
+\vspace{0.12cm}
+\renewcommand{\arraystretch}{1.28}
+\scriptsize
+\begin{longtable}{|c|p{2.5cm}|c|p{3.6cm}|p{3.5cm}|p{2.3cm}|}
+\hline
+\rowcolor{azulUNA}
+\textbf{\color{white}ID Req.} & \textbf{\color{white}Nombre del Requisito}} & \textbf{\color{white}EDT}} & \textbf{\color{white}Artefacto Backend / MySQL 8.0.46}} & \textbf{\color{white}Vista Frontend (\texttt{src/pages/})}} & \textbf{\color{white}Casos QA / Estado}} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{azulUNA}
+\textbf{\color{white}ID Req.} & \textbf{\color{white}Nombre del Requisito}} & \textbf{\color{white}EDT}} & \textbf{\color{white}Artefacto Backend / MySQL 8.0.46}} & \textbf{\color{white}Vista Frontend (\texttt{src/pages/})}} & \textbf{\color{white}Casos QA / Estado}} \\ \hline
+\endhead
+
+\textbf{REQ-01} & Autenticación JWT y Sesiones & 4.4 & \texttt{routers/auth.py} (\texttt{/api/auth/login}, \texttt{/me}), \texttt{BCrypt 5.0}, \texttt{PyJWT} (1440 min). & \texttt{Login.tsx}, estado en \texttt{Zustand}. & \texttt{CP-01} a \texttt{CP-04} \newline \textcolor{verdeExito}{\textbf{Verificado}} \\ \hline
+
+\textbf{REQ-02} & Control de Acceso para 5 Roles (RBAC) & 4.4 & Guardas de rol en endpoints y tabla \texttt{usuarios} / \texttt{roles} (\texttt{usuarios.py}). & \texttt{ProtectedRoute.tsx}, redirección en \texttt{App.tsx} y vista 403. & \texttt{CP-05} a \texttt{CP-09} \newline \textcolor{verdeExito}{\textbf{Verificado}} \\ \hline
+
+\textbf{REQ-03} & Dashboard Ejecutivo, KPIs y Alertas ROP & 4.1 \newline 4.2 & \texttt{routers/dashboard.py} (\texttt{/kpis}, \texttt{/tendencia-ventas}, \texttt{/alertas-rop}) y vistas SQL. & \texttt{Dashboard.tsx} con gráficas \texttt{Recharts 3.10.1}. & \texttt{CP-10} a \texttt{CP-13} \newline \textcolor{verdeExito}{\textbf{Verificado}} \\ \hline
+
+\textbf{REQ-04} & Kardex Inmutable y Stock Multialmacén & 4.3 & Trigger \texttt{trg\_movinv\_before\_insert} (\texttt{FOR UPDATE}, \texttt{SIGNAL '45000'}), \texttt{movimientos.py}. & \texttt{Inventario.tsx}, \texttt{Kardex.tsx}, \texttt{Movimientos.tsx}. & \texttt{CP-14} a \texttt{CP-19} \newline \textcolor{verdeExito}{\textbf{Verificado ACID}} \\ \hline
+
+\rowcolor{ambarAlerta!12}
+\textbf{REQ-05} & Compras, Importaciones y \textit{Landed Cost} (\texttt{SC-01}) & 4.1 \newline 4.3 & \texttt{compras.py} ($\to$ \texttt{sp\_registrar\_compra}), \texttt{consultas.py} (TC SUNAT). \textbf{Brecha:} \texttt{sp\_calcular\_costo\_aterrizado} sin router (\texttt{DT-05}). & \texttt{Importaciones.tsx} y \texttt{Proveedores.tsx} (prorrateo actual en UI). & \texttt{CP-20} a \texttt{CP-24} \newline \textcolor{ambarAlerta}{\textbf{Parcial (Enlazar SP)}} \\ \hline
+
+\textbf{REQ-06} & Punto de Venta POS, Caja y Ticket PDF & 4.1 \newline 4.2 & \texttt{caja.py} (\texttt{FOR UPDATE}), \texttt{ventas.py} (SHA-256 + voucher PDF A6 en \texttt{ReportLab}). & \texttt{Caja.tsx}, \texttt{NuevaVenta.tsx}, \texttt{HistorialVentas.tsx}. & \texttt{CP-25} a \texttt{CP-30} \newline \textcolor{verdeExito}{\textbf{Verificado}} \\ \hline
+
+\textbf{REQ-07} & Pronóstico ARIMA $(1,1,1)$ y Cálculo ROP & 4.5 & \texttt{predicciones.py} y \texttt{services/abastecimiento.py} (\texttt{Statsmodels}, fallback $<28$ días, $SS$ y $ROP$). & \texttt{Predicciones.tsx} (bandas de confianza y tabla de compras). & \texttt{CP-31} a \texttt{CP-35} \newline \textcolor{verdeExito}{\textbf{Verificado}} \\ \hline
+
+\textbf{REQ-08} & Contenerización Docker y Parámetros ERP & 6.1 & \texttt{configuracion.py} (\texttt{/api/configuracion}) y orquestación \texttt{docker-compose.yml}. & \texttt{Configuracion.tsx}. & \texttt{CP-36} a \texttt{CP-38} \newline \textit{En preparación F7} \\ \hline
+
+\textbf{REQ-09} & Catálogo WebP y Exportación PDF/Excel & 4.1 & \texttt{productos.py} (\texttt{Pillow} WebP) y \texttt{reportes.py} (\texttt{OpenPyXL} / \texttt{ReportLab}). & \texttt{Catalogo.tsx}, \texttt{ProductoDetalle.tsx}, \texttt{Reportes.tsx}. & \texttt{CP-39} a \texttt{CP-40} \newline \textcolor{verdeExito}{\textbf{Verificado}} \\ \hline
+
+\rowcolor{grisFondo}
+\textbf{REQ-10} & Facturación Electrónica OSE/SUNAT (\texttt{SC-02}) & Fase 2 & Actualmente solo consulta RUC/DNI (\texttt{apis.net.pe}). Sin XML UBL 2.1 ni CDR. & Diferido por el Comité CCB (\texttt{ACTA-CC-02}) a la Fase 2. & \textit{Excluido Fase 1} \\ \hline
+
+\textbf{RNF-01} & Rendimiento API y Paginación Reactiva & 4.1 & Consultas indexadas en MySQL 8.0.46 y caché en \texttt{TanStack Query 5.104}. & Tablas virtualizadas en \texttt{Inventario.tsx} ($<300\text{ ms}$). & \texttt{CP-41} \newline \textcolor{verdeExito}{\textbf{Verificado}} \\ \hline
+
+\textbf{RNF-02} & Atomicidad e Integridad de Auditoría & 4.3 & \textbf{9 Triggers activos} (2 de inventario/lote y 7 de bitácora \texttt{trg\_auditoria\_*}). & Bloqueo de edición manual de stock en formularios. & \texttt{CP-15}, \texttt{CP-26} \newline \textcolor{verdeExito}{\textbf{Verificado}} \\ \hline
+
+\textbf{RNF-03} & Usabilidad Minimalista y Tipado Limpio & 3.2 \newline 4.2 & Compilación \texttt{TypeScript 5.9.3} sin errores y diseño \texttt{TailwindCSS v4}. & Componentes modales propios y \texttt{Lucide React}. & \textbf{0 Errores TS} \newline \textcolor{verdeExito}{\textbf{Verificado}} \\ \hline
+
+\rowcolor{rojoCritico!10}
+\textbf{RNF-04} & Higiene Criptográfica y Variables \texttt{.env} & 5.3 \newline 6.2 & \textbf{Hallazgos \texttt{DT-01..03}:} claves fallback en \texttt{database.py}, \texttt{auth.py} e \texttt{id\_usuario || 1}. & En proceso de saneamiento P0 antes de la Puerta $H5$. & \texttt{CP-42} \newline \textcolor{rojoCritico}{\textbf{Abierto (Plan P0)}} \\ \hline
+\end{longtable}
+\normalsize
+
+\newpage
+
+% ==============================================================================
+% SECCIÓN 3: REPORTE DE PRUEBAS AUTOMATIZADAS Y FUNCIONALES
+% ==============================================================================
+\section{Evidencia de Pruebas Automatizadas y Batería de 42 Casos QA}
+
+\subsection{Suite de Pruebas Automatizadas Ejecutadas en Consola (13/11/2026)}
+Durante la auditoría del código fuente se ejecutaron las suites automatizadas de Backend y Frontend, obteniéndose un \textbf{100\,\% de aprobación en las 56 pruebas unitarias y de consistencia}:
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{|p{3.2cm}|p{3.8cm}|c|c|X|}
+\hline
+\rowcolor{azulUNA}
+\textbf{\color{white}Entorno de Prueba}} & \textbf{\color{white}Comando Ejecutado}} & \textbf{\color{white}Total Tests}} & \textbf{\color{white}Resultado}} & \textbf{\color{white}Cobertura Técnica Verificada en Código}} \\ \hline
+\textbf{Backend Python 3.14.7} & \texttt{python -m unittest discover tests} & \textbf{48} & \textcolor{verdeExito}{\textbf{48 OK (100\%)}} & Validación de esquemas Pydantic, cálculo de ROP/SS en \texttt{abastecimiento.py}, conmutación ARIMA a media móvil ($<28$ días), hashing SHA-256 en ventas y tokens JWT. \\ \hline
+\textbf{Frontend Node / JS} & \texttt{node --test tests/*.test.mjs} & \textbf{8} & \textcolor{verdeExito}{\textbf{8 OK (100\%)}} & Precisión aritmética de redondeo monetario a 2 decimales, cálculo de vuelto en POS, cuadre de arqueo de caja y prorrateo de costos de importación. \\ \hline
+\textbf{Compilador TypeScript} & \texttt{tsc -b \&\& vite build} & \textbf{16 vistas} & \textcolor{verdeExito}{\textbf{0 Errores}} & Verificación estricta de tipos en las 16 páginas \texttt{.tsx}, stores de Zustand y clientes Axios/TanStack Query. \\ \hline
+\textbf{Linter Estático} & \texttt{npm run lint (ESLint)} & \textbf{Todo UI} & \textcolor{ambarAlerta}{\textbf{0 Err / 1 Warn}} & 1 advertencia informativa en \texttt{Inventario.tsx} sobre memoización de \texttt{useReactTable} (no afecta operación). \\ \hline
+\end{tabularx}
+\caption{Resultados Reproducibles de las Suites Automatizadas de VENTO al 13/11/2026}
+\end{table}
+
+\subsection{Extracto de los Casos Críticos de la Batería de 42 Pruebas Funcionales y de Integración}
+\vspace{0.1cm}
+\renewcommand{\arraystretch}{1.28}
+\scriptsize
+\noindent
+\begin{tabularx}{\textwidth}{|c|p{2.8cm}|X|p{4.0cm}|c|}
+\hline
+\rowcolor{azulUNA}
+\textbf{\color{white}ID Caso}} & \textbf{\color{white}Módulo / Requisito}} & \textbf{\color{white}Escenario de Prueba y Datos de Entrada}} & \textbf{\color{white}Resultado Obtenido en MySQL / API / UI}} & \textbf{\color{white}Dictamen}} \\ \hline
+\textbf{CP-06} & Seguridad RBAC (\texttt{REQ-02}) & Usuario con rol \texttt{VENTAS} intenta navegar manualmente a la ruta \texttt{/usuarios} o \texttt{/importaciones}. & \texttt{ProtectedRoute.tsx} intercepta la ruta y muestra pantalla \textbf{403 Acceso Denegado}. & \textcolor{verdeExito}{\textbf{Aprobado}} \\ \hline
+\textbf{CP-15} & Kardex ACID (\texttt{REQ-04}) & Intento de registrar venta POS o merma de 15 unidades cuando \texttt{inventario.stock\_actual} es 10. & El Trigger \texttt{trg\_movinv\_before\_insert} aborta la transacción con \texttt{SIGNAL SQLSTATE '45000'}. & \textcolor{verdeExito}{\textbf{Aprobado}} \\ \hline
+\textbf{CP-20} & Compra Atómica (\texttt{REQ-05}) & Envío de orden en \texttt{POST /api/compras} con detalle JSON de 5 SKUs e invocación de \texttt{sp\_registrar\_compra}. & Inserta cabecera/detalle, incrementa Kardex con signo $+1$ y dispara \texttt{trg\_auditoria\_inventario\_upd}. & \textcolor{verdeExito}{\textbf{Aprobado}} \\ \hline
+\rowcolor{ambarAlerta!12}
+\textbf{CP-23} & Landed Cost BD (\texttt{REQ-05} / \texttt{SC-01}) & Verificación de ejecución del SP \texttt{sp\_calcular\_costo\_aterrizado} desde la vista \texttt{Importaciones.tsx}. & El prorrateo se calcula en UI pero el SP en MySQL no es invocado por falta de endpoint (\texttt{DT-05}). & \textcolor{ambarAlerta}{\textbf{Observado P1}} \\ \hline
+\textbf{CP-26} & Concurrencia Caja y POS (\texttt{REQ-06}) & Dos peticiones simultáneas de venta con el mismo hash de idempotencia SHA-256 sobre un turno abierto. & \texttt{caja.py} bloquea fila con \texttt{FOR UPDATE} y \texttt{services/ventas.py} rechaza el duplicado y emite PDF A6. & \textcolor{verdeExito}{\textbf{Aprobado}} \\ \hline
+\textbf{CP-32} & Resiliencia ARIMA (\texttt{REQ-07}) & Solicitud a \texttt{/api/predicciones/arima/\{pid\}} para un SKU con 60 días de historia vs. otro nuevo con 10 días. & En 60 días ajusta $\text{ARIMA}(1,1,1)$ ($\text{MAPE}=9.8\%$); en 10 días conmuta a media móvil sin lanzar excepción. & \textcolor{verdeExito}{\textbf{Aprobado}} \\ \hline
+\rowcolor{rojoCritico!10}
+\textbf{CP-42} & Auditoría Secretos (\texttt{RNF-04}) & Inspección de credenciales en \texttt{database.py}, \texttt{auth.py} y fallback de usuario en \texttt{Importaciones.tsx}. & Se detectaron cadenas fallback en código (\texttt{DT-01}, \texttt{DT-02}, \texttt{DT-03}). Bloqueado pase a H5 hasta sanear. & \textcolor{rojoCritico}{\textbf{Acción P0}} \\ \hline
+\end{tabularx}
+\normalsize
+
+\vspace{0.5cm}
+\noindent
+\begin{minipage}[t]{0.46\textwidth}
+    \centering
+    \rule{0.85\textwidth}{0.5pt}\\
+    \textbf{Jhon Kenedy Chambi Chambi}\\
+    \footnotesize Gestor de Calidad (QA) y Riesgos --- El Capibarismo\\
+    \textit{\scriptsize Fecha de Corte: 13/11/2026 (firma pendiente de cierre H5)}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.46\textwidth}
+    \centering
+    \rule{0.85\textwidth}{0.5pt}\\
+    \textbf{Paul Edward Mamani Vilca}\\
+    \footnotesize Especialista Técnico --- El Capibarismo\\
+    \textit{\scriptsize Responsable de Remediación P0/P1}
+\end{minipage}
+
+\end{document}

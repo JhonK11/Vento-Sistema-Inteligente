@@ -1,0 +1,246 @@
+\documentclass[11pt, a4paper]{article}
+
+% ==============================================================================
+% PREÁMBULO: Requiere paquetes_unificados.tex en el mismo directorio
+% ==============================================================================
+\input{paquetes_unificados}
+
+\geometry{left=2.0cm, right=2.0cm, top=2.5cm, bottom=2.3cm, headheight=18pt}
+
+% Colores semánticos complementarios
+\definecolor{grisFondo}{RGB}{248, 250, 252}
+\definecolor{verdeExito}{RGB}{16, 185, 129}
+\definecolor{ambarAlerta}{RGB}{217, 119, 6}
+\definecolor{rojoCritico}{RGB}{220, 38, 38}
+
+\setlength{\emergencystretch}{3em}
+
+\fancyhf{}
+\fancyhead[L]{\footnotesize\textcolor{grisTexto}{\textbf{VENTO} --- Manual Técnico de Despliegue y Manual de Usuario por Rol}}
+\fancyhead[C]{\footnotesize\textcolor{grisTexto}{FINESI --- UNA Puno}}
+\fancyhead[R]{\footnotesize\textcolor{grisTexto}{EST315 $\cdot$ Transferencia Tecnológica (PMBOK 4.4 / 4.7)}}
+\fancyfoot[L]{\footnotesize\textcolor{grisTexto}{Comercial Qori Import S.A.C. $\cdot$ El Capibarismo}}
+\fancyfoot[C]{\footnotesize\textbf{\textcolor{azulUNA}{\thepage}}}
+\fancyfoot[R]{\footnotesize\textcolor{grisTexto}{Release v1.0.0 --- 2026}}
+
+\begin{document}
+
+% ==============================================================================
+% PORTADA DE LOS MANUALES DEL SISTEMA
+% ==============================================================================
+\begin{titlepage}
+    \thispagestyle{empty}
+    \begin{center}
+        \vspace*{0.2cm}
+        {\LARGE\bfseries\textcolor{azulUNA}{UNIVERSIDAD NACIONAL DEL ALTIPLANO}}\\[0.2cm]
+        {\large\bfseries\textcolor{grisTexto}{FACULTAD DE INGENIERÍA ESTADÍSTICA E INFORMÁTICA}}\\[0.15cm]
+        {\normalsize\itshape\textcolor{grisTexto}{Escuela Profesional de Ingeniería Estadística e Informática}}\\[0.45cm]
+
+        \textcolor{azulClaro}{\rule{0.88\linewidth}{1.5pt}}\\[0.35cm]
+
+        {\normalsize\bfseries\textcolor{azulClaro}{CURSO: GESTIÓN DE PROYECTOS TICS (EST315) --- DOCUMENTACIÓN DE TRANSFERENCIA}}\\[0.3cm]
+
+        {\LARGE\bfseries\textcolor{azulUNA}{MANUAL TÉCNICO DE INSTALACIÓN Y DESPLIEGUE\\ \& MANUAL OPERATIVO DE USUARIO POR ROLES}}\\[0.2cm]
+        {\large\bfseries\textcolor{grisTexto}{Guía de Administración DevOps (Docker + MySQL 8.0.46 + FastAPI + React 19) y Procedimientos Operativos para los 5 Perfiles RBAC}}\\[0.4cm]
+
+        \fcolorbox{azulUNA}{grisFondo}{%
+            \parbox{0.92\linewidth}{%
+                \centering\vspace{0.22cm}
+                {\Large\bfseries\textcolor{azulUNA}{SISTEMA INTELIGENTE VENTO --- DOCUMENTACIÓN OFICIAL}}\\[0.12cm]
+                {\normalsize\textbf{14 Routers Backend (46 Endpoints) $\cdot$ 16 Pantallas Frontend React 19 $\cdot$ 9 Triggers ACID en MySQL $\cdot$ Motor Predictivo ARIMA $(1,1,1)$ y Reportes PDF A6 / Excel}}\\[0.12cm]
+                {\small\textcolor{grisTexto}{Organización Destinataria: \textbf{Comercial Qori Import S.A.C.} (11 Usuarios Operativos en 5 Roles)}}\\
+                {\small\textcolor{grisTexto}{Elaborado por: \textbf{Consorcio ``El Capibarismo''} (Roy Quispe, Paul Mamani, Jhon Chambi)}}
+                \vspace{0.22cm}
+            }%
+        }
+
+        \vfill
+
+        \renewcommand{\arraystretch}{1.28}
+        \footnotesize
+        \begin{tabular}{|>{\bfseries\color{azulUNA}}p{3.8cm}|p{5.5cm}|p{4.8cm}|}
+            \hline
+            \rowcolor{azulUNA}
+            \textcolor{white}{\textbf{Volumen Documental}} & \textcolor{white}{\textbf{Público Objetivo}} & \textcolor{white}{\textbf{Contenido Principal}} \\ \hline
+            Parte I: Manual Técnico y de Operaciones & Administrador de TI / Soporte Técnico y Auditoría & Requisitos de servidor, variables \texttt{.env} seguras, volcado de Triggers/SPs, Docker Compose, backups y troubleshooting. \\ \hline
+            Parte II: Manual de Usuario por Rol (RBAC) & 11 Usuarios de Qori Import (\texttt{ADMIN}, \texttt{GERENCIA}, \texttt{COMPRAS}, \texttt{ALMACEN}, \texttt{VENTAS}) & Matriz de redirección, uso de las 16 pantallas (\texttt{Login.tsx} a \texttt{Configuracion.tsx}), POS, Caja, Kardex y ARIMA. \\ \hline
+        \end{tabular}
+        \normalsize
+
+        \vfill
+
+        \renewcommand{\arraystretch}{1.2}
+        \small
+        \begin{tabular}{>{\bfseries\color{azulUNA}}r p{9.6cm}}
+            Docente Supervisor: & Ing. Renzo Apaza Cutipa \\
+            Versión del Documento: & Versión 1.0 (Sincronizada con la Auditoría Técnica del 13/11/2026) \\
+            Capacitación Programada: & Fase 8 (Semana 18 --- Cierre formal el 08/01/2027) \\
+        \end{tabular}
+
+        \vspace{0.35cm}
+        \textcolor{azulClaro}{\rule{0.75\linewidth}{0.8pt}}\\[0.12cm]
+        {\normalsize\bfseries\textcolor{azulUNA}{Puno, Perú --- Noviembre 2026}}
+    \end{center}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ==============================================================================
+% PARTE I: MANUAL TÉCNICO DE INSTALACIÓN, DESPLIEGUE Y MANTENIMIENTO
+% ==============================================================================
+\section{PARTE I: Manual Técnico de Instalación, Despliegue y Continuidad}
+
+\subsection{Arquitectura de Despliegue y Requisitos de Servidor}
+El sistema \textbf{VENTO} opera bajo una arquitectura de tres contenedores o servicios desacoplados que se comunican mediante red interna segura:
+
+% --- GRÁFICO TIKZ: TOPOLOGÍA DE DESPLIEGUE ---
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=1.4cm,
+    srv/.style={rectangle, rounded corners=3pt, draw=azulUNA, fill=azulUNA!6, thick, text width=3.5cm, align=center, minimum height=1.8cm, font=\sffamily\scriptsize},
+    ext/.style={rectangle, rounded corners=3pt, draw=verdeExito!85!black, fill=verdeExito!10, thick, text width=3.0cm, align=center, minimum height=1.3cm, font=\sffamily\tiny},
+    arrow/.style={-{Stealth[scale=1.1]}, thick, azulClaro}
+]
+    \node[srv] (fe) at (0,0) {
+        \textbf{\color{azulUNA}FRONTEND SPA}\\
+        React 19.2.8 + Vite 8.3\\
+        TailwindCSS v4 + TypeScript\\
+        \texttt{Puerto: 5173 / 80 (Nginx)}
+    };
+    \node[srv, right=of fe] (be) {
+        \textbf{\color{azulUNA}BACKEND API REST}\\
+        FastAPI 0.141.1 + Uvicorn\\
+        Python 3.14.7 + Statsmodels\\
+        \texttt{Puerto: 8000 (46 Rutas)}
+    };
+    \node[srv, right=of be] (db) {
+        \textbf{\color{azulUNA}BASE DE DATOS}\\
+        MySQL Server 8.0.46\\
+        9 Triggers + SPs ACID\\
+        \texttt{Puerto: 3306 (Esquema vento)}
+    };
+    \node[ext, below=0.9cm of be] (sunat) {
+        \textbf{\color{verdeExito!80!black}APIS EXTERNAS}\\
+        SUNAT / RENIEC (\texttt{apis.net.pe})\\
+        Tipo de Cambio, RUC y DNI
+    };
+
+    \draw[arrow, <->] (fe) -- (be) node[midway, above, font=\tiny\bfseries]{JSON + JWT};
+    \draw[arrow, <->] (be) -- (db) node[midway, above, font=\tiny\bfseries]{PyMySQL 1.2.3};
+    \draw[arrow, <->] (be) -- (sunat) node[midway, right, font=\tiny\bfseries]{HTTPS};
+\end{tikzpicture}
+\caption{Topología Física de Despliegue del Ecosistema VENTO}
+\end{figure}
+
+\subsection{Configuración Segura de Variables de Entorno (\texttt{.env} — Cumplimiento RNF-04)}
+En cumplimiento del saneamiento de seguridad \textbf{DT-01} y \textbf{DT-02}, está estrictamente prohibido mantener contraseñas en texto plano dentro de \texttt{database.py} o \texttt{auth.py}. Antes de iniciar el servidor, cree el archivo \texttt{vento-backend/.env} con permisos restringidos (\texttt{chmod 600 .env}):
+
+\begin{lstlisting}[language=Python, caption={Archivo vento-backend/.env de configuración segura sin credenciales quemadas}]
+# Configuracion de Base de Datos MySQL 8.0.46 (Sin fallback en codigo)
+DATABASE_URL="mysql+pymysql://vento_prod_user:<PASSWORD_ROBUSTO_AQUI>@localhost:3306/vento"
+
+# Seguridad Criptografica JWT (Llave de 64 caracteres hexadecimales generada con openssl rand -hex 32)
+SECRET_KEY="<INSERTAR_LLAVE_ALEATORIA_256_BITS_EN_PRODUCCION>"
+ALGORITHM="HS256"
+ACCESS_TOKEN_EXPIRE_MINUTES=1440
+
+# Token de integracion para consultas RUC, DNI y Tipo de Cambio SUNAT
+APIS_NET_PE_TOKEN="<TOKEN_INSTITUCIONAL_QORI_IMPORT>"
+CORS_ALLOWED_ORIGINS="http://localhost:5173,https://vento.qoriimport.pe"
+\end{lstlisting}
+
+\subsection{Instalación de Base de Datos, Respaldo de Triggers/SPs y Arranque}
+Para garantizar que los \textbf{9 Triggers} (\texttt{trg\_movinv\_before\_insert}, etc.) y los \textbf{Procedimientos Almacenados} (\texttt{sp\_registrar\_compra}, \texttt{sp\_calcular\_costo\_aterrizado}) se preserven entre servidores (cierre del hallazgo \textbf{DT-04}), ejecute los siguientes comandos:
+
+\begin{lstlisting}[language=Python, caption={Comandos de volcado completo SQL, despliegue de Backend/Frontend y pruebas}]
+# 1. Generar o restaurar el esquema completo incluyendo Procedimientos y Triggers (DT-04)
+mysqldump -u root -p --routines --triggers --events vento > "BD vento/vento_schema_completo.sql"
+mysql -u vento_prod_user -p vento < "BD vento/vento_schema_completo.sql"
+
+# 2. Levantar el Backend (FastAPI 0.141.1 + Python 3.14.7) y ejecutar las 48 pruebas unitarias
+cd vento-backend
+python -m venv venv && source venv/bin/activate
+pip install -r requirements.txt
+python -m unittest discover tests
+uvicorn main:app --host 0.0.0.0 --port 8000
+
+# 3. Compilar el Frontend (React 19.2.8 + Vite 8.3.0) y ejecutar las 8 pruebas monetarias
+cd ../vento-frontend
+npm install && node --test tests/*.test.mjs
+npm run build && npm run preview -- --port 5173
+\end{lstlisting}
+
+\subsection{Guía de Solución de Problemas Operativos (Troubleshooting)}
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.26}
+\begin{tabularx}{\textwidth}{|p{3.6cm}|p{4.5cm}|X|}
+\hline
+\rowcolor{azulUNA}
+\textbf{\color{white}Síntoma / Error en Consola}} & \textbf{\color{white}Causa Técnica en VENTO}} & \textbf{\color{white}Procedimiento de Solución}} \\ \hline
+Error SQL \texttt{SQLSTATE '45000'} al registrar una venta o salida & El Trigger \texttt{trg\_movinv\_before\_insert} detectó que $\text{stock\_posterior} < 0$. & Comportamiento esperado de protección ACID. Verifique el stock físico en \texttt{Inventario.tsx} o registre primero la compra pendiente. \\ \hline
+Gráfica de \texttt{Predicciones.tsx} muestra línea de Media Móvil en vez de ARIMA & El producto tiene $< 28$ días de historial o $< 7$ días con ventas efectivas. & Comportamiento de resiliencia de \texttt{services/abastecimiento.py}. El sistema conmutará automáticamente a $\text{ARIMA}(1,1,1)$ al acumular 28 días. \\ \hline
+Error \texttt{403 Acceso Denegado} al cambiar de módulo & El rol del usuario en el token JWT no está en la lista \texttt{allowedRoles} de \texttt{ProtectedRoute.tsx}. & Solicite al rol \texttt{ADMINISTRADOR} verificar los permisos asignados en la pantalla \texttt{Usuarios.tsx}. \\ \hline
+\end{tabularx}
+\caption{Tabla de Diagnóstico Rápido y Solución de Incidentes Técnicos}
+\end{table}
+
+\newpage
+
+% ==============================================================================
+% PARTE II: MANUAL OPERATIVO DE USUARIO POR ROL (RBAC)
+% ==============================================================================
+\section{PARTE II: Manual Operativo de Usuario por Rol (16 Pantallas)}
+
+\subsection{Matriz de Acceso y Redirección Automática Post-Login (\texttt{App.tsx})}
+Al ingresar credenciales válidas en \texttt{Login.tsx}, el sistema verifica el token JWT y redirige automáticamente a cada colaborador a su centro de trabajo principal:
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{|p{2.7cm}|c|p{4.8cm}|X|}
+\hline
+\rowcolor{azulUNA}
+\textbf{\color{white}Rol del Sistema}} & \textbf{\color{white}Ruta Inicial}} & \textbf{\color{white}Pantallas Habilitadas (\texttt{src/pages/})}} & \textbf{\color{white}Responsabilidad Operativa en Qori Import}} \\ \hline
+\textbf{1. \texttt{ADMINISTRADOR}} & \texttt{/} & Acceso total a las \textbf{16 pantallas}, incluyendo \texttt{Usuarios.tsx} y \texttt{Configuracion.tsx}. & Gestión de cuentas, parámetros del ERP, supervisión de sedes y auditoría de movimientos. \\ \hline
+\textbf{2. \texttt{GERENCIA}} & \texttt{/} & \texttt{Dashboard.tsx}, \texttt{Predicciones.tsx}, \texttt{Reportes.tsx}, \texttt{Kardex.tsx}, \texttt{HistorialVentas.tsx}. & Monitoreo de KPIs financieros, alertas de reposición ROP, proyecciones ARIMA y descarga de reportes ejecutivos. \\ \hline
+\textbf{3. \texttt{COMPRAS}} & \texttt{/importaciones} & \texttt{Importaciones.tsx}, \texttt{Proveedores.tsx}, \texttt{Predicciones.tsx}, \texttt{Catalogo.tsx}. & Registro de proveedores con consulta RUC SUNAT, órdenes de compra con dólar SUNAT y revisión de compras sugeridas. \\ \hline
+\textbf{4. \texttt{ALMACEN}} & \texttt{/inventario} & \texttt{Inventario.tsx}, \texttt{Kardex.tsx}, \texttt{Movimientos.tsx}, \texttt{Catalogo.tsx}, \texttt{ProductoDetalle.tsx}. & Control de existencias multialmacén, traslados, registro de mermas, subida de fotos WebP y auditoría de Kardex. \\ \hline
+\textbf{5. \texttt{VENTAS}} & \texttt{/caja} & \texttt{Caja.tsx}, \texttt{NuevaVenta.tsx}, \texttt{HistorialVentas.tsx}, \texttt{Catalogo.tsx}. & Apertura/arqueo/cierre de turno de caja, facturación rápida con lector de barras y emisión de tickets PDF A6. \\ \hline
+\end{tabularx}
+\caption{Permisos y Pantallas Asignadas a los 5 Perfiles Operativos del Sistema VENTO}
+\end{table}
+
+\subsection{Procedimientos Operativos Paso a Paso por Flujo de Negocio}
+
+\begin{tcolorbox}[enhanced, colback=white, colframe=azulUNA, arc=3pt, boxrule=0.8pt, title=\textbf{\footnotesize\sffamily FLUJO A: APERTURA DE CAJA Y VENTA EN PUNTO DE VENTA POS (ROL: VENTAS)}]
+\scriptsize
+\begin{enumerate}[leftmargin=*, nosep]
+    \item \textbf{Apertura de Turno (\texttt{Caja.tsx}):} Al iniciar la jornada, ingrese el monto de efectivo inicial de caja chica y presione \textbf{``Abrir Turno''}. Sin turno abierto, el sistema bloquea la emisión de ventas.
+    \item \textbf{Registro de Venta (\texttt{NuevaVenta.tsx}):} Escanee el código de barras o busque el repuesto por nombre/SKU. Ingrese el DNI o RUC del cliente para que VENTO consulte automáticamente su razón social en RENIEC/SUNAT.
+    \item \textbf{Cobro y Ticket Térmico PDF:} Seleccione el método de pago, verifique el vuelto calculado automáticamente y pulse \textbf{``Confirmar Venta''}. El sistema descontará el stock de forma atómica y abrirá el \textbf{Ticket PDF (formato A6)} listo para impresión térmica.
+    \item \textbf{Arqueo y Cierre (\texttt{Caja.tsx}):} Al finalizar el turno, registre el conteo físico de efectivo para generar el balance de cierre.
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{tcolorbox}[enhanced, colback=white, colframe=azulClaro, arc=3pt, boxrule=0.8pt, title=\textbf{\footnotesize\sffamily FLUJO B: PROVEEDORES, ÓRDENES DE COMPRA E IMPORTACIONES (ROL: COMPRAS)}]
+\scriptsize
+\begin{enumerate}[leftmargin=*, nosep]
+    \item \textbf{Alta de Proveedor (\texttt{Proveedores.tsx}):} Ingrese el RUC de 11 dígitos y presione la lupa para autocompletar los datos oficiales desde SUNAT, o registre un proveedor internacional indicando su país y tiempo de entrega (\textit{Lead Time} en días).
+    \item \textbf{Registro de Compra / Importación (\texttt{Importaciones.tsx}):} El sistema obtiene en vivo el \textbf{Tipo de Cambio SUNAT}. Agregue los productos, cantidades y costos unitarios, incorpore los costos logísticos (flete, seguro, ad-valorem) y confirme la orden para ejecutar \texttt{sp\_registrar\_compra} y actualizar el Kardex valorizado. \textit{(Nota técnica: la vinculación directa en BD con \texttt{sp\_calcular\_costo\_aterrizado} se completa en la tarea P1 \texttt{DT-05}).}
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{tcolorbox}[enhanced, colback=white, colframe=verdeExito!85!black, arc=3pt, boxrule=0.8pt, title=\textbf{\footnotesize\sffamily FLUJO C: CONTROL DE KARDEX INMUTABLE Y ANÁLISIS PREDICTIVO ARIMA (ALMACÉN Y GERENCIA)}]
+\scriptsize
+\begin{enumerate}[leftmargin=*, nosep]
+    \item \textbf{Gestión de Stock y Kardex (\texttt{Inventario.tsx} y \texttt{Kardex.tsx}):} Consulte el stock actual por almacén (Callao o Lima). Recuerde que el stock \textbf{no puede editarse manualmente} en la ficha del producto (\texttt{Catalogo.tsx}); toda variación por merma, ajuste o traslado debe registrarse con motivo justificado en \texttt{Movimientos.tsx}.
+    \item \textbf{Pronóstico ARIMA y Compras Sugeridas (\texttt{Predicciones.tsx}):} Seleccione cualquier producto para visualizar la curva de demanda histórica frente a la proyección $\text{ARIMA}(1,1,1)$ con bandas de confianza, su estado de criticidad (\texttt{AGOTADO}, \texttt{CRITICO}, \texttt{REORDEN}, \texttt{OPTIMO}, \texttt{SOBRESTOCK}), su Punto de Reorden ($ROP$) y descargue el plan de compras sugerido en Excel mediante el botón \textbf{``Exportar Resumen de Abastecimiento''}.
+\end{enumerate}
+\end{tcolorbox}
+
+\end{document}

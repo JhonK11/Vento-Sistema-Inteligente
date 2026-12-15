@@ -6,12 +6,12 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 from fastapi.responses import StreamingResponse
-from openpyxl import Workbook
-from openpyxl.styles import Font, PatternFill
 
 from database import get_db
-from routers.auth import require_role
+from routers.auth import get_current_user, require_role
 from services.abastecimiento import fecha_corte_local, politica_reposicion, pronosticar, serie_diaria
+from services.reportes_excel import generar_excel_plan_compras, generar_excel_sarima
+from services.reportes_pdf import generar_pdf_sarima
 
 router = APIRouter(
     prefix="/api/predicciones", tags=["Predicciones ARIMA & Logística"],
@@ -99,7 +99,8 @@ def predecir_demanda_arima(
                      "lead_time_dias": prod["tiempo_entrega_dias"], "proveedor": prod["proveedor_principal"]},
         "parametros_modelo": {"algoritmo": modelo["algoritmo"], "dias_proyectados": dias_proyeccion,
                               "nivel_servicio_porcentaje": round(nivel_servicio * 100, 1),
-                              "z_score": round(NormalDist().inv_cdf(nivel_servicio), 3)},
+                              "z_score": round(NormalDist().inv_cdf(nivel_servicio), 3),
+                              "aic": modelo.get("aic"), "mae_insample": modelo.get("mae_insample")},
         "calidad_datos": {"estado": modelo["calidad"], "dias_historial": modelo["dias_historial"],
                           "dias_con_ventas": modelo["dias_con_ventas"], "fecha_corte": corte.isoformat(),
                           "advertencia": "Estimación basada en ventas registradas; no corrige ventas perdidas por falta de stock."},
@@ -162,39 +163,62 @@ def obtener_resumen_abastecimiento_inteligente(db: Session = Depends(get_db)):
     }
 
 
+def _nombre_empresa(db: Session) -> str:
+    try:
+        val = db.execute(text("SELECT valor FROM configuracion WHERE clave = 'nombre_empresa' LIMIT 1")).scalar()
+        if val:
+            return str(val).strip()
+    except Exception:
+        pass
+    return "VENTO S.A.C."
+
+
 @router.get("/plan-compras/excel")
 def exportar_plan_compras(db: Session = Depends(get_db)):
     plan = obtener_resumen_abastecimiento_inteligente(db)
     resumen = plan["resumen"]
-    wb = Workbook()
-    ws = wb.active
-    ws.title = "Plan de abastecimiento"
-    ws.append(["Plan de compras sugeridas", "Corte", resumen["fecha_corte"]])
-    ws.append(["Cobertura adicional (días)", resumen["cobertura_dias"]])
-    ws.append(["Presupuesto conocido (PEN)", resumen["inversion_total_estimada_pen"]])
-    ws.append(["Propuestas sin costo (excluidas del presupuesto)", resumen["productos_sin_costo"]])
-    ws.append(["Productos sin ventas (sin pedido automático)", resumen["productos_sin_ventas"]])
-    ws.append([])
-    ws.append(["Prioridad", "SKU", "Producto", "Stock disponible", "ROP", "Stock de seguridad",
-               "Proveedor", "Entrega (días)", "Cantidad sugerida", "Inversión PEN"])
-    for celda in ws[7]:
-        celda.font = Font(bold=True, color="FFFFFF")
-        celda.fill = PatternFill("solid", fgColor="1D4ED8")
-    for item in plan["sugerencias_compra"]:
-        ws.append([item["prioridad"], item["sku"], item["producto"], item["stock_disponible"],
-                   item["punto_reorden"], item["stock_seguridad"], item["proveedor"],
-                   item["lead_time_dias"], item["cantidad_sugerida"],
-                   item["costo_estimado_pen"] if item["costo_conocido"] else "Por confirmar"])
-        for celda in ws[ws.max_row]:
-            if isinstance(celda.value, str):
-                celda.data_type = "s"  # Los nombres y SKU nunca son fórmulas.
-        ws.cell(ws.max_row, 10).number_format = '#,##0.00'
-    ws.freeze_panes = "D8"
-    ws.auto_filter.ref = f"A7:J{ws.max_row}"
-    for columna in ws.columns:
-        ws.column_dimensions[columna[0].column_letter].width = min(48, max(16, max(len(str(c.value or '')) for c in columna) + 2))
-    stream = BytesIO()
-    wb.save(stream)
-    stream.seek(0)
-    return StreamingResponse(stream, media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-                             headers={"Content-Disposition": f"attachment; filename=plan_compras_{resumen['fecha_corte']}.xlsx"})
+    stream = generar_excel_plan_compras(_nombre_empresa(db), plan)
+    return StreamingResponse(
+        stream,
+        media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        headers={"Content-Disposition": f"attachment; filename=plan_compras_{resumen['fecha_corte']}.xlsx"},
+    )
+
+
+@router.get("/sarima/{producto_id}/pdf")
+def exportar_reporte_sarima_pdf(
+    producto_id: int,
+    dias_proyeccion: int = Query(14, ge=7, le=60),
+    nivel_servicio: float = Query(0.95, ge=0.80, le=0.99),
+    current_user=Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    pronostico = predecir_demanda_arima(producto_id, dias_proyeccion, nivel_servicio, db)
+    resumen_global = obtener_resumen_abastecimiento_inteligente(db)
+    u = current_user.get("user") or {}
+    usuario = u.get("nombre_completo") or u.get("nombre") or u.get("email") or "Sistema"
+    stream = generar_pdf_sarima(_nombre_empresa(db), usuario, pronostico, resumen_global)
+    sku = pronostico["producto"]["sku"]
+    return StreamingResponse(
+        stream,
+        media_type="application/pdf",
+        headers={"Content-Disposition": f"attachment; filename=reporte_sarima_{sku}.pdf"},
+    )
+
+
+@router.get("/sarima/{producto_id}/excel")
+def exportar_reporte_sarima_excel(
+    producto_id: int,
+    dias_proyeccion: int = Query(14, ge=7, le=60),
+    nivel_servicio: float = Query(0.95, ge=0.80, le=0.99),
+    db: Session = Depends(get_db),
+):
+    pronostico = predecir_demanda_arima(producto_id, dias_proyeccion, nivel_servicio, db)
+    resumen_global = obtener_resumen_abastecimiento_inteligente(db)
+    stream = generar_excel_sarima(_nombre_empresa(db), pronostico, resumen_global)
+    sku = pronostico["producto"]["sku"]
+    return StreamingResponse(
+        stream,
+        media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        headers={"Content-Disposition": f"attachment; filename=reporte_sarima_{sku}.xlsx"},
+    )

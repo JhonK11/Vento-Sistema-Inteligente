@@ -36,30 +36,75 @@ def pronosticar(serie: pd.Series, horizonte: int, nivel_servicio: float):
     inferior = np.maximum(0, preds - intervalo_z * desviacion)
     superior = preds + intervalo_z * desviacion
     metodo = "Media diaria observada (historial limitado)" if dias_con_ventas else "Sin ventas observadas"
+    aic = None
+    mae_insample = None
     if len(serie) >= 28 and dias_con_ventas >= 7:
         calidad = "SUFICIENTE"
-        try:
-            from statsmodels.tsa.arima.model import ARIMA
-            with warnings.catch_warnings():
-                warnings.simplefilter("ignore")
-                ajuste = ARIMA(serie, order=(1, 1, 1)).fit()
-            if not ajuste.mle_retvals.get("converged", False):
-                raise ValueError("El modelo no convergió")
-            resultado = ajuste.get_forecast(steps=horizonte)
-            valores = np.asarray(resultado.predicted_mean, dtype=float)
-            intervalos = np.asarray(resultado.conf_int(alpha=1 - nivel_servicio), dtype=float)
-            if not np.isfinite(valores).all() or not np.isfinite(intervalos).all():
-                raise ValueError("Pronóstico no finito")
+        ajustado = None
+        nombre_modelo = None
+
+        # Intentar primero SARIMA estacional semanal (s=7) cuando hay al menos 5 semanas
+        if len(serie) >= 35 and dias_con_ventas >= 14:
+            try:
+                from statsmodels.tsa.statespace.sarimax import SARIMAX
+                with warnings.catch_warnings():
+                    warnings.simplefilter("ignore")
+                    ajuste_s = SARIMAX(
+                        serie,
+                        order=(1, 1, 1),
+                        seasonal_order=(1, 0, 1, 7),
+                        enforce_stationarity=False,
+                        enforce_invertibility=False,
+                    ).fit(disp=False, maxiter=80)
+                if ajuste_s.mle_retvals.get("converged", False):
+                    res_s = ajuste_s.get_forecast(steps=horizonte)
+                    vals_s = np.asarray(res_s.predicted_mean, dtype=float)
+                    ints_s = np.asarray(res_s.conf_int(alpha=1 - nivel_servicio), dtype=float)
+                    if np.isfinite(vals_s).all() and np.isfinite(ints_s).all():
+                        ajustado = (ajuste_s, vals_s, ints_s)
+                        nombre_modelo = "SARIMA(1,1,1)(1,0,1,7)"
+            except (ValueError, RuntimeError, np.linalg.LinAlgError):
+                pass
+
+        # Fallback a ARIMA(1,1,1)
+        if ajustado is None:
+            try:
+                from statsmodels.tsa.arima.model import ARIMA
+                with warnings.catch_warnings():
+                    warnings.simplefilter("ignore")
+                    ajuste = ARIMA(serie, order=(1, 1, 1)).fit()
+                if not ajuste.mle_retvals.get("converged", False):
+                    raise ValueError("El modelo no convergió")
+                resultado = ajuste.get_forecast(steps=horizonte)
+                valores = np.asarray(resultado.predicted_mean, dtype=float)
+                intervalos = np.asarray(resultado.conf_int(alpha=1 - nivel_servicio), dtype=float)
+                if not np.isfinite(valores).all() or not np.isfinite(intervalos).all():
+                    raise ValueError("Pronóstico no finito")
+                ajustado = (ajuste, valores, intervalos)
+                nombre_modelo = "ARIMA(1,1,1)"
+            except (ValueError, RuntimeError, np.linalg.LinAlgError):
+                metodo = "Media diaria observada (SARIMA/ARIMA no disponible)"
+
+        if ajustado is not None and nombre_modelo is not None:
+            ajuste_obj, valores, intervalos = ajustado
             preds = np.maximum(0, valores)
             inferior = np.maximum(0, np.minimum(intervalos[:, 0], preds))
             superior = np.maximum(preds, intervalos[:, 1])
-            metodo = "ARIMA(1,1,1)"
-        except (ValueError, RuntimeError, np.linalg.LinAlgError):
-            metodo = "Media diaria observada (ARIMA no disponible)"
+            metodo = nombre_modelo
+            try:
+                aic_val = float(ajuste_obj.aic)
+                if np.isfinite(aic_val):
+                    aic = round(aic_val, 2)
+                resid = np.asarray(ajuste_obj.resid, dtype=float)
+                if len(resid) > 7 and np.isfinite(resid[7:]).all():
+                    mae_insample = round(float(np.mean(np.abs(resid[7:]))), 2)
+            except Exception:
+                pass
     return {
         "valores": preds, "inferior": inferior, "superior": superior,
         "algoritmo": metodo, "calidad": calidad, "dias_historial": len(serie),
         "dias_con_ventas": dias_con_ventas, "desviacion": desviacion,
+        "aic": aic, "mae_insample": mae_insample,
     }
 
 

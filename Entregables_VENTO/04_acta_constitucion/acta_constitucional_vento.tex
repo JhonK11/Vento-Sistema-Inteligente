@@ -1,0 +1,544 @@
+\documentclass[11pt, a4paper]{article}
+
+% ==============================================================================
+% 1. INCLUSIÓN DE TU ARCHIVO DE PAQUETES Y CONFIGURACIÓN CENTRAL
+% ==============================================================================
+\input{paquetes}
+
+\usepackage{colortbl}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{amsmath}
+
+% --- CORRECCIONES DE MÁRGENES / DESBORDAMIENTO ---------------------------------
+\setlength{\emergencystretch}{3em}   % permite al justificado absorber líneas largas
+\setlength{\tabcolsep}{4pt}          % relleno de celdas más compacto (por defecto 6pt)
+\setlength{\headheight}{14pt}        % evita aviso de encabezado muy alto
+\newcolumntype{N}[1]{>{\raggedleft\arraybackslash}p{#1}}   % columna numérica fija, alineada a la derecha
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}  % columna de texto fija, sin justificar
+
+% Configuración de encabezados institucionales para el Acta de Constitución
+\fancyhf{}
+\fancyhead[L]{\itshape\small\color{grisTexto} VENTO }
+\fancyhead[C]{\itshape\small\color{grisTexto} FINESI — UNA Puno}
+\fancyhead[R]{\itshape\small\color{grisTexto} EST315 · Unidad II}
+\fancyfoot[L]{\itshape\small\color{grisTexto} Equipo: Tesla}
+\fancyfoot[C]{\bfseries\small\color{azulUNA} \thepage}
+\fancyfoot[R]{\itshape\small\color{grisTexto} Semestre VI — 2026}
+
+\begin{document}
+
+% Inclusión de tu Carátula Institucional
+\input{caratula}
+\tableofcontents
+\newpage
+
+% ==============================================================================
+% CABECERA INSTITUCIONAL FORMAL (UNA PUNO - FINESI)
+% ==============================================================================
+\noindent
+\begin{minipage}[c]{0.16\textwidth}
+    \centering
+    \color{azulUNA}\Huge\textbf{UNA}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.80\textwidth}
+    \raggedright
+    {\small\textbf{\color{azulUNA}UNIVERSIDAD NACIONAL DEL ALTIPLANO DE PUNO}}\\[1pt]
+    {\scriptsize\textbf{\color{grisTexto}FACULTAD DE INGENIERÍA ESTADÍSTICA E INFORMÁTICA (FINESI)}}\\[1pt]
+    {\scriptsize\textbf{ESCUELA PROFESIONAL DE INGENIERÍA ESTADÍSTICA E INFORMÁTICA}}
+\end{minipage}
+
+\vspace{0.25cm}
+\lineaAcento
+\vspace{0.25cm}
+
+\begin{center}
+    {\huge \textbf{\color{azulUNA}ACTA DE CONSTITUCIÓN}}\\[0.05cm]
+    {\huge \textbf{\color{azulUNA}DEL PROYECTO}}\\[0.15cm]
+    {\large \textbf{\color{azulClaro}Project Charter $\text{\textbar}$ Proceso 4.1 del PMBOK — Desarrollar el Acta}}\\[0.15cm]
+    {\normalsize \textbf{VENTO: Sistema Inteligente de Control de Inventario, Logística y Predicción de Demanda}}\\[0.1cm]
+    {\footnotesize \color{grisTexto}Curso: Gestión de Proyectos TICs (EST315) $\cdot$ Equipo: El Capibarismo $\cdot$ Semestre 2026-II}
+\end{center}
+
+\vspace{0.2cm}
+
+% ==============================================================================
+% SECCIÓN 1: DATOS GENERALES DEL PROYECTO
+% ==============================================================================
+\section{Datos Generales del Proyecto}
+
+\begin{tcolorbox}[
+    enhanced,
+    colback=white,
+    colframe=azulUNA,
+    arc=3pt,
+    boxrule=1pt,
+    title=\textbf{\small\sffamily FICHA DE IDENTIFICACIÓN OFICIAL (PROJECT CHARTER)},
+    coltitle=white,
+    fonttitle=\small\sffamily,
+    drop shadow=black!10!white
+]
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{>{\bfseries\color{azulUNA}\raggedright\arraybackslash}p{3.8cm} X}
+Nombre del proyecto: & \textbf{VENTO} — Sistema Inteligente de Control de Inventario, Logística y Predicción de Demanda, con Dashboard Ejecutivo y Control por Roles. \\
+Código y Versión: & \texttt{CHARTER-VENTO-001} $\cdot$ Versión 1.0 $\cdot$ Fecha: 27/10/2026 \\
+Estado Documental: & Borrador formal para revisión y suscripción del Sponsor \\
+Project Manager (PM): & \textbf{Roy Anthony Quispe Alave} (Líder del Proyecto y Analista de Planificación) \\
+Equipo de Ingeniería: & \textbf{Fredy Pancca Parillo} (Analista de Alcance y WBS) \newline
+                        \textbf{Paul Edwar Mamani Vilca} (Especialista Técnico / Arquitectura y BD) \newline
+                        \textbf{Jhon Kenedy Chambi Chambi} (Gestor de Comunicaciones, Riesgos y QA) \\
+Sponsor (Patrocinador): & \textbf{Gerencia General Usuaria} — Empresa comercializadora e importadora piloto \\
+Cliente / Entidad solicitante: & Sector comercio mayorista / importador de tecnología y retail en la región \\
+Presupuesto Total (BAC): & \textbf{S/ 40,000.00 (PEN)} — Cuarenta mil con 00/100 soles (Línea base sin IGV) \\
+Plazo y Horizonte: & \textbf{18 semanas} de desarrollo e implementación (Inicio: 02/11/2026 $\cdot$ Fin: 05/03/2027). Horizonte de evaluación del Caso de Negocio: \textbf{3 años} de operación. \\
+Enfoque Metodológico: & \textbf{Híbrido:} Gobierno predictivo (líneas base y puertas de fase G1--G5) + ejecución ágil Scrum (Sprints quincenales) y tablero Kanban con límites WIP. \\
+\end{tabularx}
+\end{tcolorbox}
+
+% ==============================================================================
+% SECCIÓN 2: PROPÓSITO, JUSTIFICACIÓN Y CASO DE NEGOCIO (BUSINESS CASE)
+% ==============================================================================
+\section{Propósito y Justificación del Proyecto (Business Case)}
+
+\subsection{Problema de Negocio y Oportunidad}
+Las empresas importadoras y comercializadoras minoristas/mayoristas en el ámbito local gestionan sus operaciones mediante hojas de cálculo fragmentadas y procesos informales, lo que ocasiona cinco fallas críticas:
+\begin{enumerate}[leftmargin=*, nosep]
+    \item \textbf{Descuadres de stock e inconsistencias contables:} Carencia de transaccionalidad atómica (ACID), provocando divergencias entre el stock físico de almacén y los registros administrativos.
+    \item \textbf{Quiebres de inventario (\textit{stockouts}):} Pérdida de ventas directas en productos de alta rotación (Clase A de Pareto) al carecer de un cálculo automatizado del Punto de Reorden (ROP)[cite: 49].
+    \item \textbf{Mermas operativas sin trazabilidad:} Recepción de importaciones sin segregación técnica entre unidades aptas y mercadería averiada, distorsionando el costo real de adquisición[cite: 49].
+    \item \textbf{Capital inmovilizado y sobrecostos:} Exceso de inventario en artículos de baja demanda (Clase C) y valorización distorsionada al usar precio de venta en lugar de costo promedio ponderado[cite: 49].
+    \item \textbf{Carencia de visibilidad gerencial:} Ausencia de tableros de control con indicadores de rentabilidad en tiempo real y falta de seguridad basada en privilegios por rol[cite: 49].
+\end{enumerate}
+
+\subsection{Propósito del Sistema VENTO}
+Diseñar, construir e implementar una plataforma web empresarial (\textbf{FastAPI + React 19/TypeScript + MySQL 8.0 InnoDB}) que unifique inventarios, compras internacionales (prorrateo de \textit{Landed Cost} multimoneda con Dólar SUNAT), ventas POS, Kardex inmutable respaldado por \textit{Triggers}, y un motor estadístico de predicción de demanda estacional basado en modelos de series temporales \textbf{ARIMA}[cite: 49].
+
+\subsection{Evaluación Económica y Financiera a 3 Años}
+La inversión inicial total asciende a \textbf{S/ 40,000.00 PEN} en el Año 0 (\textbf{BAC})[cite: 49]. Los beneficios proyectados se calculan considerando una curva de adopción operativa gradual del \textbf{70\,\% en el Año 1}, \textbf{90\,\% en el Año 2} y \textbf{100\,\% en el Año 3}[cite: 49].
+
+\subsubsection{Desglose de Beneficios Brutos y Costos de Operación (OPEX)}
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{|P{3.2cm}|X|N{1.7cm}|N{1.7cm}|N{1.7cm}|}
+\hline
+\rowcolor{azulUNA}
+\textbf{\color{white}Rubro de Beneficio / Costo} & \textbf{\color{white}Premisa de Cálculo Operativo a Plena Madurez} & \textbf{\color{white}Año 1 (70\%)} & \textbf{\color{white}Año 2 (90\%)} & \textbf{\color{white}Año 3 (100\%)} \\ \hline
+\textbf{B1. Ahorro de tiempo admin.} & Conciliación automática de Kardex e informes (S/ 800/mes)[cite: 49]. & S/ 6,720 & S/ 8,640 & S/ 9,600 \\ \hline
+\textbf{B2. Ventas recuperadas} & Reducción de quiebres mediante alertas ROP en Clase A (S/ 950/mes)[cite: 49]. & S/ 7,980 & S/ 10,260 & S/ 11,400 \\ \hline
+\textbf{B3. Mitigación de mermas} & Trazabilidad por usuario, fecha y lote en recepción (S/ 550/mes)[cite: 49]. & S/ 4,620 & S/ 5,940 & S/ 6,600 \\ \hline
+\textbf{B4. Menor capital inmovilizado} & Compras optimizadas mediante Pareto ABC y CPP (S/ 460/mes)[cite: 49]. & S/ 3,864 & S/ 4,968 & S/ 5,520 \\ \hline
+\textbf{B5. Reducción de reprocesos} & Estandarización de órdenes y costeo Landed Cost (S/ 250/mes)[cite: 49]. & S/ 2,100 & S/ 2,700 & S/ 3,000 \\ \hline
+\rowcolor{azulClaro!8!white}
+\multicolumn{2}{|P{\dimexpr\textwidth-5.1cm-8\tabcolsep-6\arrayrulewidth-2pt\relax}|}{\textbf{\color{azulUNA}TOTAL BENEFICIOS BRUTOS ANUALES (Acumulado 3 años = S/ 93,912)}} & \textbf{S/ 25,284} & \textbf{S/ 32,508} & \textbf{S/ 36,120} \\ \hline
+\textbf{O1. Infraestructura / Cloud / Docker} & Servidor VPS, respaldos automatizados e infraestructura ($+3\,\%$ anual)[cite: 49]. & (S/ 4,200) & (S/ 4,326) & (S/ 4,456) \\ \hline
+\textbf{O2. Mantenimiento y parches} & Soporte correctivo, evolutivo y actualización de librerías ($+3\,\%$ anual)[cite: 49]. & (S/ 6,000) & (S/ 6,180) & (S/ 6,365) \\ \hline
+\textbf{O3. Operación y auditoría BD} & Supervisión técnica, verificación de Triggers y reentrenamiento ARIMA ($+3\,\%$)[cite: 49]. & (S/ 3,000) & (S/ 3,090) & (S/ 3,183) \\ \hline
+\rowcolor{dangerRed!8!white}
+\multicolumn{2}{|P{\dimexpr\textwidth-5.1cm-8\tabcolsep-6\arrayrulewidth-2pt\relax}|}{\textbf{\color{dangerRed}TOTAL COSTOS OPERATIVOS OPEX (Acumulado 3 años = S/ 40,800)}} & \textbf{(S/ 13,200)} & \textbf{(S/ 13,596)} & \textbf{(S/ 14,004)} \\ \hline
+\end{tabularx}
+\caption{Proyección de Beneficios Brutos y Egresos Operativos (OPEX) Años 1 al 3}
+\end{table}
+
+\subsubsection{Flujo de Caja e Indicadores Financieros de Rentabilidad}
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.28}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{|X|r|r|r|r|r|}
+\hline
+\rowcolor{azulUNA}
+\textbf{\color{white}Concepto Contable (en Soles -- PEN)} & \textbf{\color{white}Año 0} & \textbf{\color{white}Año 1} & \textbf{\color{white}Año 2} & \textbf{\color{white}Año 3} & \textbf{\color{white}Total Proy.} \\ \hline
+Inversión Inicial de Desarrollo (BAC)[cite: 49] & (40,000.00) & — & — & — & (40,000.00) \\ \hline
+Beneficios Brutos Operativos[cite: 49] & — & 25,284.00 & 32,508.00 & 36,120.00 & 93,912.00 \\ \hline
+Costos de Mantenimiento y Servidores (OPEX)[cite: 49] & — & (13,200.00) & (13,596.00) & (14,004.00) & (40,800.00) \\ \hline
+\rowcolor{azulClaro!12!white}
+\textbf{\color{azulUNA}Flujo Neto del Ejercicio ($F_t$)}[cite: 49] & \textbf{\color{dangerRed}(40,000.00)} & \textbf{\color{azulUNA}12,084.00} & \textbf{\color{azulUNA}18,912.00} & \textbf{\color{azulUNA}22,116.00} & \textbf{\color{azulUNA}13,112.00} \\ \hline
+Flujo Neto Acumulado (Sin descontar)[cite: 49] & (40,000.00) & (27,916.00) & (9,004.00) & \textbf{13,112.00} & — \\ \hline
+Flujo Descontado ($r = 10\,\%$ anual)[cite: 49] & (40,000.00) & +10,985.45 & +15,629.75 & +16,616.08 & \textbf{\color{successGreen}+S/ 3,231.28} \\ \hline
+\end{tabularx}
+\caption{Flujo de Fondos Proyectado del Proyecto VENTO a 3 Años}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\rowcolor{azulUNA}
+\textbf{\color{white}Retorno sobre Inversión (ROI)} & \textbf{\color{white}Período de Recuperación (Payback)} & \textbf{\color{white}Valor Actual Neto (VAN a 10\%)} & \textbf{\color{white}Tasa Interna de Retorno (TIR)} \\ \hline
+\textbf{\large\color{azulUNA}32.8\,\%} & \textbf{\large\color{azulUNA}2.41 años ($\approx 29$ meses)} & \textbf{\large\color{successGreen}+S/ 3,231.28} & \textbf{\large\color{azulUNA}14.1\,\%} \\ \hline
+\end{tabularx}
+\caption{Indicadores Financieros de Viabilidad del Sistema VENTO}
+\end{table}
+
+\noindent
+\textbf{Ecuaciones y Criterios Matemáticos de Evaluación:}
+\begin{itemize}[leftmargin=*, nosep]
+    \item \textbf{Cálculo del Retorno sobre la Inversión (ROI):}
+    \begin{equation}
+    \begin{aligned}
+        \text{ROI} &= \frac{\sum_{t=1}^{3} F_t - \text{Inversión}}{\text{Inversión}} \times 100\% \\
+                   &= \frac{53,112.00 - 40,000.00}{40,000.00} \times 100\% = \mathbf{32.78\% \approx 32.8\%}
+    \end{aligned}
+    \end{equation}
+    \item \textbf{Período de Recuperación de Capital (Payback):} Al cierre del Año 2 el saldo acumulado pendiente es $\text{S/ } 9,004.00$[cite: 49]. Con el flujo del Año 3 ($\text{S/ } 22,116.00$):
+    \begin{equation}
+        \text{Payback} = 2 + \frac{9,004.00}{22,116.00} = 2 + 0.407 \approx \mathbf{2.41\text{ años (29 meses)}}
+    \end{equation}
+    \item \textbf{Valor Actual Neto con Costo de Oportunidad ($r = 10\,\%$):}
+    \begin{equation}
+    \begin{aligned}
+        \text{VAN} &= -40,000 + \frac{12,084.00}{(1+0.10)^1} + \frac{18,912.00}{(1+0.10)^2} \\
+                   &\quad + \frac{22,116.00}{(1+0.10)^3} = \mathbf{+\text{S/ } 3,231.28}
+    \end{aligned}
+    \end{equation}
+    Dado que $\text{VAN} > 0$ y la $\text{TIR} = 14.1\,\% > r = 10\,\%$, el proyecto es económicamente rentable[cite: 49].
+    \item \textbf{Análisis de Sensibilidad:} En un \textbf{escenario pesimista} (caída del $20\,\%$ en beneficios y alza del $10\,\%$ en OPEX), el VAN se reduce a $\mathbf{\text{S/ }-15,542.00}$[cite: 49]; en un \textbf{escenario optimista} (aumento del $20\,\%$ en beneficios y ahorro del $5\,\%$ en OPEX), el VAN se eleva a $\mathbf{+\text{S/ } 20,317.00}$[cite: 49]. Se concluye que el monitoreo de la tasa de adopción de los usuarios en los primeros 6 meses es el factor más sensible para el éxito financiero[cite: 49].
+\end{itemize}
+
+\newpage
+
+% ==============================================================================
+% SECCIÓN 3: OBJETIVOS MEDIBLES DE ALTO NIVEL
+% ==============================================================================
+\section{Objetivos Medibles de Alto Nivel (Criterios SMART)}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{|P{2.4cm}|X|P{5.2cm}|}
+\hline
+\rowcolor{azulUNA}
+\textbf{\color{white}Dimensión} & \textbf{\color{white}Objetivo Estratégico SMART} & \textbf{\color{white}Métrica / Meta Cuantitativa de Aceptación} \\ \hline
+\textbf{Alcance} & Construir, probar y desplegar los 7 módulos del sistema VENTO (Dashboard, Kardex, Proveedores, Importaciones, Movimientos, Catálogo Visual y Usuarios)[cite: 49]. & 100\,\% de los requerimientos \texttt{REQ-01} a \texttt{REQ-08} verificados en pruebas de aceptación QA[cite: 49]. \\ \hline
+\textbf{Cronograma} & Culminar las 8 fases en un plazo máximo de 18 semanas calendario[cite: 49]. & Fecha límite: 05/03/2027; $\text{SPI} \ge 0.90$ durante la ejecución de los Sprints[cite: 49]. \\ \hline
+\textbf{Costo} & Mantener el costo real devengado dentro de la restricción presupuestal asignada[cite: 49]. & $\text{BAC} = \text{S/ } 40,000.00$; $\text{CPI} \ge 0.95$ al cierre de cada fase de control[cite: 49]. \\ \hline
+\textbf{Integridad BD} & Garantizar la consistencia transaccional atómica del Kardex y evitar saldos negativos de stock[cite: 49, 51]. & Cero violaciones de integridad ACID; disparador de MySQL aborta transacciones sin existencia[cite: 49, 51]. \\ \hline
+\textbf{Precisión ARIMA} & Entrenar el modelo de series de tiempo para estimar la demanda futura a 14 días[cite: 49, 52]. & Error Porcentual Absoluto Medio $\text{MAPE} \le 15.0\,\%$ en productos de alta rotación (Clase A)[cite: 49, 52]. \\ \hline
+\textbf{Adopción Operativa} & Lograr que el cliente piloto procese sus compras y ventas a través de VENTO[cite: 49]. & $\ge 70\,\%$ de transacciones en el Año 1, $90\,\%$ en el Año 2 y $100\,\%$ en el Año 3[cite: 49]. \\ \hline
+\end{tabularx}
+\caption{Matriz de Objetivos SMART del Sistema VENTO}
+\end{table}
+
+% ==============================================================================
+% SECCIÓN 4: REQUISITOS DE ALTO NIVEL DEL SISTEMA
+% ==============================================================================
+\newpage
+\section{Requisitos de Alto Nivel y Trazabilidad Técnica}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.30}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{|c|P{3.0cm}|P{3.3cm}|X|}
+\hline
+\rowcolor{azulUNA}
+\textbf{\color{white}Código} & \textbf{\color{white}Requisito de Alto Nivel} & \textbf{\color{white}Componente Técnico} & \textbf{\color{white}Regla de Negocio y Criterio de Aceptación} \\ \hline
+\textbf{REQ-01} & Autenticación segura y sesiones con token JWT[cite: 49] & \texttt{routers/\allowbreak auth.py} \newline React Guard & Validación con hash \texttt{Bcrypt}; emisión de token JWT con tiempo de expiración configurable[cite: 49]. \\ \hline
+\textbf{REQ-02} & Control de acceso basado en 5 roles (RBAC)[cite: 49] & \texttt{<RequireRole>} \newline Middleware FastAPI & Permisos granulares para \texttt{ADMINISTRADOR}, \texttt{GERENCIA}, \texttt{COMPRAS}, \texttt{ALMACEN} y \texttt{VENTAS}[cite: 49]. \\ \hline
+\textbf{REQ-03} & Dashboard ejecutivo y distribución ABC de Pareto[cite: 49] & \texttt{routers/\allowbreak dashboard.py} \newline Gráficos Recharts & Cálculo de Capital Inmovilizado a CPP, anillo ABC (80/20) y alertas operativas de stock[cite: 49]. \\ \hline
+\textbf{REQ-04} & Kardex inmutable y blindaje del stock físico[cite: 49] & Tabla \texttt{movimientos\_\allowbreak inv} \newline Trigger \texttt{trg\_\allowbreak movinv} & El stock físico es de solo lectura en UI (\texttt{disabled}); solo se altera vía transacciones auditables[cite: 49, 52]. \\ \hline
+\textbf{REQ-05} & Compras e importaciones con Landed Cost[cite: 49] & \texttt{sp\_\allowbreak liquidar\_\allowbreak importacion} & Prorrateo de flete, seguro y aranceles por peso ($kg$) y volumen ($m^3$) congelando Dólar SUNAT[cite: 49]. \\ \hline
+\textbf{REQ-06} & Punto de Venta (POS) y ventas transaccionales[cite: 49] & \texttt{routers/\allowbreak ventas.py} \newline Transacción ACID & Descarga automática de stock en tiempo real; rechazo atómico si la cantidad supera el saldo físico[cite: 49]. \\ \hline
+\textbf{REQ-07} & Snapshots nocturnos y predicción ARIMA[cite: 49] & Tabla \texttt{inv\_\allowbreak historico} \newline Microservicio Statsmodels & Captura diaria aislando días de quiebre (\texttt{demanda\_\allowbreak censurada = 1}) para entrenar el modelo[cite: 49]. \\ \hline
+\textbf{REQ-08} & Despliegue en contenedores Docker y respaldos[cite: 49] & \texttt{docker-compose.\allowbreak yml} \newline Repositorio Git & Orquestación unificada de frontend, backend y base de datos con scripts de respaldo[cite: 49]. \\ \hline
+\textbf{REQ-09} & Ingesta masiva desde planillas Excel/CSV (CR-01)[cite: 49, 51] & Módulo de importación \newline Librería \texttt{chardet} & Carga de catálogos y ventas históricas en lote con descarte automático de SKUs duplicados[cite: 49, 51, 52]. \\ \hline
+\end{tabularx}
+\caption{Requisitos de Alto Nivel y su Trazabilidad de Ingeniería en VENTO}
+\end{table}
+
+\newpage
+
+% ==============================================================================
+% SECCIÓN 5: ALCANCE PRELIMINAR, ENTREGABLES Y EXCLUSIONES
+% ==============================================================================
+\section{Alcance Preliminar, Entregables y Exclusiones}
+
+\begin{tcolorbox}[
+    enhanced, colback=white, colframe=azulUNA, arc=3pt, boxrule=1pt,
+    title=\textbf{\small\sffamily 5.1 ENTREGABLES PRINCIPALES DEL PROYECTO},
+    coltitle=white, fonttitle=\small\sffamily
+]
+\footnotesize
+\begin{itemize}[leftmargin=*, nosep]
+    \item \textbf{Plataforma de Software VENTO (Release MVP v1.0.0):} Código fuente estructurado de la API asíncrona en FastAPI (Python 3.11), aplicación cliente SPA en React 19 con TypeScript, y base de datos relacional MySQL 8.0 normalizada en Tercera Forma Normal (3FN)[cite: 49, 51, 52].
+    \item \textbf{Módulos Funcionales:} Dashboard de control ejecutivo, catálogo maestro y Kardex inmutable, importaciones con costeo Landed Cost multimoneda, monitoreo de ROP, segmentación ABC, punto de venta y administración de usuarios[cite: 49].
+    \item \textbf{Componente Analítico Avanzado:} Microservicio en Python para ajuste y predicción estacional de demanda mediante series temporales ARIMA y cálculo dinámico de stock de seguridad[cite: 49, 51].
+    \item \textbf{Infraestructura y Gobernanza Técnica:} Archivos de orquestación \texttt{docker-compose.yml}, scripts de inicialización DDL/DML, disparadores transaccionales y manual de despliegue[cite: 49, 52].
+    \item \textbf{Documentación y Gestión PMBOK:} Acta de Constitución, Plan de Dirección del Proyecto con sus 9 planes subsidiarios, actas de reunión formales (\texttt{AR-001} a \texttt{AR-004}) y manuales operativos[cite: 49, 50, 52].
+\end{itemize}
+\end{tcolorbox}
+
+\begin{tcolorbox}[
+    enhanced, colback=white, colframe=dangerRed, arc=3pt, boxrule=1pt,
+    title=\textbf{\small\sffamily 5.2 EXCLUSIONES FORMALES (FUERA DEL ALCANCE)},
+    coltitle=white, fonttitle=\small\sffamily
+]
+\footnotesize
+\begin{itemize}[leftmargin=*, nosep]
+    \item Emisión directa de comprobantes de pago electrónicos conectados a los servidores OSE/SUNAT (el sistema genera notas de venta y tickets de control interno)[cite: 49].
+    \item Módulos de nómina de empleados, contabilidad financiera general, cuentas por cobrar complejas o liquidación de planillas[cite: 49].
+    \item Integración en tiempo real con agentes de aduanas marítimas o pasarelas de pago electrónico con tarjetas bancarias (fuera de la versión MVP)[cite: 49].
+\end{itemize}
+\end{tcolorbox}
+
+% ==============================================================================
+% SECCIÓN 6: SUPUESTOS Y RESTRICCIONES
+% ==============================================================================
+\section{Supuestos y Restricciones del Proyecto}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{|X|X|}
+\hline
+\rowcolor{azulUNA}
+\textbf{\color{white}6.1 Supuestos de Gestión y Técnicos} & \textbf{\color{white}6.2 Restricciones del Proyecto} \\ \hline
+\begin{itemize}[leftmargin=*, nosep]
+    \item El cliente piloto suministrará catálogos de productos y facturas de importación pasadas para alimentar las pruebas[cite: 49].
+    \item El equipo dispondrá de 32 horas-hombre semanales distribuidas entre los cuatro integrantes[cite: 49].
+    \item El tipo de cambio SUNAT oficial podrá ser consultado vía API pública o ingresado manualmente sin fricciones[cite: 49].
+    \item Los equipos donde operará la versión piloto disponen de un navegador web moderno (Chrome/Firefox/Edge)[cite: 49].
+\end{itemize}
+&
+\begin{itemize}[leftmargin=*, nosep]
+    \item Techo presupuestal inamovible de la línea base: \textbf{S/ 40,000.00 PEN} (previo a solicitudes formales de cambio)[cite: 49, 51].
+    \item Motor de persistencia obligado a utilizar \textbf{MySQL 8.0} con almacenamiento InnoDB para soporte transaccional ACID[cite: 49, 51].
+    \item El lenguaje backend debe ser \textbf{Python} para permitir la integración del microservicio de series de tiempo Statsmodels.
+    \item Duración máxima fijada en 18 semanas académicas del semestre 2026-II[cite: 49].
+\end{itemize} \\ \hline
+\end{tabularx}
+\caption{Matriz de Supuestos y Restricciones del Proyecto VENTO}
+\end{table}
+
+\newpage
+
+% ==============================================================================
+% SECCIÓN 7: RIESGOS INICIALES DE ALTO NIVEL
+% ==============================================================================
+\section{Riesgos Iniciales de Alto Nivel y Estrategias de Respuesta}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.28}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{|c|P{3.6cm}|c|c|P{2.1cm}|X|}
+\hline
+\rowcolor{azulUNA}
+\textbf{\color{white}ID} & \textbf{\color{white}Descripción del Riesgo} & \textbf{\color{white}Prob.} & \textbf{\color{white}Imp.} & \textbf{\color{white}Responsable} & \textbf{\color{white}Estrategia de Mitigación / Contingencia} \\ \hline
+\textbf{R-01} & Ausencia de datos limpios para entrenar el modelo ARIMA en el piloto[cite: 49, 51]. & Alta & Alto & Fredy Pancca & Implementación de la solicitud \texttt{CR-01} para importación masiva de planillas Excel/CSV[cite: 49, 51]. \\ \hline
+\textbf{R-02} & Inconsistencia en stock por ventas concurrentes en el punto de venta[cite: 49, 51]. & Media & Crítico & Paul Mamani & Uso de procedimientos almacenados con bloqueo pesimista y Triggers en MySQL[cite: 49, 51]. \\ \hline
+\textbf{R-03} & Resistencia al cambio y baja adopción operativa del personal del comercio[cite: 49, 51]. & Media & Alto & Jhon Chambi & Talleres presenciales de inducción, manuales de usuario sencillos e interfaz minimalista[cite: 49, 52]. \\ \hline
+\textbf{R-04} & Incertidumbre en los permisos y privilegios de acceso para los 5 roles[cite: 49]. & Media & Medio & Jhon Chambi & Matriz RBAC formal y protección dual en frontend (\texttt{<RequireRole>}) y backend[cite: 49, 52]. \\ \hline
+\textbf{R-05} & Fallas de compatibilidad en entornos locales de los operarios de almacén[cite: 49]. & Baja & Medio & Paul Mamani & Empaquetamiento de servicios en contenedores estandarizados vía Docker Compose[cite: 49]. \\ \hline
+\textbf{R-06} & Deuda técnica por valorización errónea de existencias a precio de venta[cite: 49, 52]. & Media & Medio & Paul Mamani & Refactorización contable para cálculo estricto a Costo Promedio Ponderado[cite: 49, 52]. \\ \hline
+\textbf{R-07} & Retraso en entregas intermedias por sobrecarga académica del equipo[cite: 49]. & Media & Alto & Roy Quispe & Gobernanza ágil con tablero Kanban y límite WIP estricto de máximo 4 tarjetas en curso[cite: 49]. \\ \hline
+\end{tabularx}
+\caption{Matriz Inicial de Riesgos de Alto Nivel de VENTO}
+\end{table}
+
+% ==============================================================================
+% SECCIÓN 8: RESUMEN DE HITOS Y PRESUPUESTO RESUMIDO
+% ==============================================================================
+\newpage
+\section{Cronograma de Hitos y Estructura Presupuestal}
+
+\subsection{Cronograma de Hitos Principales (18 Semanas)}
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.28}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{|c|P{5.2cm}|c|c|X|}
+\hline
+\rowcolor{azulUNA}
+\textbf{\color{white}Hito} & \textbf{\color{white}Descripción del Hito Contractual} & \textbf{\color{white}Fase} & \textbf{\color{white}Fecha Límite} & \textbf{\color{white}Criterio de Verificación} \\ \hline
+\textbf{H1} & Levantamiento de Requisitos y Project Charter aprobado[cite: 49] & F1 & 13/11/2026 & Acta suscrita y alcance validado con el Sponsor[cite: 49]. \\ \hline
+\textbf{H2} & Arquitectura de Software (SAD) y Modelo BD 3FN[cite: 49] & F2 & 27/11/2026 & Script DDL ejecutado con Triggers de Kardex[cite: 49]. \\ \hline
+\textbf{H3} & Núcleo Backend (FastAPI + Seguridad JWT) operativo[cite: 49] & F3 & 25/12/2026 & Endpoints CRUD y autenticación protegida con hash[cite: 49]. \\ \hline
+\textbf{H4} & Frontend React 19 integrado con control de roles[cite: 49] & F4 & 22/01/2027 & Vistas conectadas y stock físico bloqueado en UI[cite: 49, 52]. \\ \hline
+\textbf{H5} & Motor ARIMA calibrado y Pruebas QA completadas[cite: 49, 52] & F5--F6 & 19/02/2027 & Mapeo de errores $\text{MAPE} \le 15.0\,\%$ en pronósticos[cite: 49, 52]. \\ \hline
+\textbf{H6} & Despliegue en producción, capacitación y cierre[cite: 49, 52] & F7--F8 & 05/03/2027 & Acta de conformidad y manuales técnicos entregados[cite: 49, 52]. \\ \hline
+\end{tabularx}
+\caption{Cronograma Maestro de Hitos del Proyecto VENTO}
+\end{table}
+
+\subsection{Estructura Presupuestal y Reservas del Proyecto (BAC)}
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.30}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{|X|r|r|P{5.0cm}|}
+\hline
+\rowcolor{azulUNA}
+\textbf{\color{white}Componente del Presupuesto} & \textbf{\color{white}Monto (S/)} & \textbf{\color{white}\% del BAC} & \textbf{\color{white}Propósito y Mecanismo de Control} \\ \hline
+Costo de Paquetes de Trabajo (EDT/WBS)[cite: 49] & 34,632.03 & 86.58\,\% & Honorarios directos por 680 horas-hombre de desarrollo[cite: 49]. \\ \hline
+Reserva de Contingencia ($10\,\%$)[cite: 49] & 3,463.20 & 8.66\,\% & Cobertura para riesgos identificados gestionada por el PM[cite: 49]. \\ \hline
+\rowcolor{azulClaro!10!white}
+\textbf{LÍNEA BASE DE COSTOS (Cost Baseline)}[cite: 49] & \textbf{38,095.24} & \textbf{95.24\,\%} & \textbf{Monto sujeto a control de Valor Ganado (EVM)}[cite: 49]. \\ \hline
+Reserva de Gestión ($5\,\%$)[cite: 49] & 1,904.76 & 4.76\,\% & Imprevistos fuera del alcance; requiere aprobación del Sponsor[cite: 49]. \\ \hline
+\rowcolor{successGreen!15!white}
+\textbf{PRESUPUESTO TOTAL A LA CONCLUSIÓN (BAC)}[cite: 49, 51] & \textbf{40,000.00} & \textbf{100.00\,\%} & \textbf{Presupuesto contractual total asignado al proyecto}[cite: 49]. \\ \hline
+\end{tabularx}
+\caption{Desglose Oficial del Presupuesto y Reservas de VENTO}
+\end{table}
+
+\newpage
+
+% ==============================================================================
+% SECCIÓN 9: CRITERIOS DE ÉXITO Y AUTORIDAD DEL PROJECT MANAGER
+% ==============================================================================
+\section{Criterios de Éxito del Proyecto y Gobernanza}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{|P{3.2cm}|X|}
+\hline
+\rowcolor{azulUNA}
+\textbf{\color{white}Tipo de Criterio} & \textbf{\color{white}Criterio Formal de Aceptación y Éxito de VENTO} \\ \hline
+\textbf{Cumplimiento Técnico} & Aprobación del 100\,\% de los casos de prueba QA sin defectos de severidad alta o crítica pendientes al pase a producción[cite: 49, 52]. \\ \hline
+\textbf{Control de Costos} & Culminación de las actividades sin exceder los S/ 40,000.00 fijados en la línea base, justificando el uso de contingencias[cite: 49]. \\ \hline
+\textbf{Control Temporal} & Despliegue del release v1.0.0 dentro de las 18 semanas académicas programadas ($\text{SPI} \ge 0.90$)[cite: 49]. \\ \hline
+\textbf{Satisfacción del Negocio} & Firma del Acta de Aceptación a Conformidad por parte de la Gerencia del comercio importador piloto[cite: 49, 52]. \\ \hline
+\end{tabularx}
+\caption{Criterios de Éxito para el Cierre de VENTO}
+\end{table}
+
+\subsection{Designación y Nivel de Autoridad del Project Manager}
+Se designa a \textbf{Roy Anthony Quispe Alave} como \textit{Project Manager} del proyecto VENTO[cite: 49]. Sus atribuciones y facultades operativas comprenden:
+\begin{itemize}[leftmargin=*, nosep]
+    \item Liderar la asignación de tareas del Sprint y dirigir técnicamente a los miembros del equipo[cite: 49].
+    \item Administrar la Reserva de Contingencia hasta un monto máximo acumulado de \textbf{S/ 1,000.00 PEN} sin requerir autorización previa del Sponsor, siempre que no desvíe los hitos contractuales en más de 5 días hábiles[cite: 49].
+    \item Aprobar solicitudes de cambio de diseño interno o refactorización que no comprometan las líneas base de costo o alcance[cite: 49].
+    \item Escalar al Sponsor las solicitudes de uso de la Reserva de Gestión o modificaciones mayores a través del Comité de Control de Cambios (CCB)[cite: 49].
+\end{itemize}
+
+% ==============================================================================
+% SECCIÓN 10: FORMALIZACIÓN Y SUSCRIPCIÓN DEL ACTA
+% ==============================================================================
+\section{Aprobación y Suscripción del Acta de Constitución}
+En señal de conocimiento y conformidad con los objetivos, restricciones, presupuesto y alcance aquí estipulados para el desarrollo del sistema VENTO, suscriben las partes involucradas:
+
+\vspace{1.0cm}
+
+\noindent
+\begin{minipage}[t]{0.45\textwidth}
+    \centering
+    \rule{0.85\linewidth}{0.6pt}\\
+    \textbf{Gerencia General / Sponsor}\\
+    \small Representante de la Empresa Piloto\\
+    \textit{\footnotesize Patrocinador del Proyecto VENTO}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.45\textwidth}
+    \centering
+    \rule{0.85\linewidth}{0.6pt}\\
+    \textbf{Roy Anthony Quispe Alave}\\
+    \small Project Manager (PM)\\
+    \textit{\footnotesize Líder de Proyecto y Dirección}
+\end{minipage}
+
+\vspace{1.2cm}
+
+\noindent
+\begin{minipage}[t]{0.45\textwidth}
+    \centering
+    \rule{0.85\linewidth}{0.6pt}\\
+    \textbf{Fredy Pancca Parillo}\\
+    \small Analista de Planificación y WBS\\
+    \textit{\footnotesize Gestión de Cronograma y Alcance}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.45\textwidth}
+    \centering
+    \rule{0.85\linewidth}{0.6pt}\\
+    \textbf{Paul Edwar Mamani Vilca}\\
+    \small Especialista Técnico y Arquitectura\\
+    \textit{\footnotesize Backend, Base de Datos y ARIMA}
+\end{minipage}
+
+\vspace{1.2cm}
+
+\begin{center}
+\begin{minipage}[t]{0.50\textwidth}
+    \centering
+    \rule{0.85\linewidth}{0.6pt}\\
+    \textbf{Jhon Kenedy Chambi Chambi}\\
+    \small Gestor de Comunicaciones, Riesgos y QA\\
+    \textit{\footnotesize Control de Calidad y Stakeholders}
+\end{minipage}
+\end{center}
+
+\newpage
+
+% ==============================================================================
+% ANEXO A: REGISTRO AMPLIADO DE INTERESADOS (PROCESO 13.1 PMBOK)
+% ==============================================================================
+\section*{Anexo A. Registro Cuantitativo de Interesados (Proceso 13.1 PMBOK)}
+\addcontentsline{toc}{section}{Anexo A. Registro Cuantitativo de Interesados (Proceso 13.1 PMBOK)}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{|P{2.3cm}|P{1.6cm}|P{2.7cm}|c|c|P{1.7cm}|X|}
+\hline
+\rowcolor{azulUNA}
+\textbf{\color{white}Interesado} & \textbf{\color{white}Rol Formal} & \textbf{\color{white}Expectativa Principal} & \textbf{\color{white}Poder \newline (1--5)} & \textbf{\color{white}Interés \newline (1--5)} & \textbf{\color{white}Estatus de \newline Compromiso} & \textbf{\color{white}Estrategia de Gestión} \\ \hline
+\textbf{Gerencia General / Sponsor} & Patrocinador & Retorno de inversión, reducción de mermas y control de costos[cite: 49]. & 5 & 5 & Partidario $\rightarrow$ Líder & \textbf{Gestionar de cerca:} Reuniones quincenales y reportes de EVM[cite: 49]. \\ \hline
+\textbf{Roy Anthony Quispe Alave} & Project Manager & Cumplimiento de la triple restricción y calidad de entregables[cite: 49, 51]. & 5 & 5 & Líder & \textbf{Gestionar de cerca:} Dirección y control de los Sprints[cite: 49]. \\ \hline
+\textbf{Fredy Pancca Parillo} & Analista Alcance & Cobertura completa de la EDT y mitigación de cuellos de botella[cite: 49, 51]. & 4 & 5 & Líder & \textbf{Involucrar activamente:} Gestión de cronograma y cambios[cite: 49]. \\ \hline
+\textbf{Paul Edwar Mamani Vilca} & Especialista Técnico & Integridad transaccional ACID, arquitectura desacoplada y ARIMA[cite: 49, 51]. & 4 & 5 & Líder & \textbf{Involucrar activamente:} Desarrollo de FastAPI, MySQL y modelos[cite: 49]. \\ \hline
+\textbf{Jhon Kenedy Chambi Chambi} & QA y Riesgos & 0 defectos críticos en producción y actas al día[cite: 49, 50, 52]. & 4 & 5 & Líder & \textbf{Involucrar activamente:} Testing de software y matriz de riesgos[cite: 49]. \\ \hline
+\textbf{Docente EST315 (Ing. Renzo Apaza)} & Asesor y Revisor & Rigor metodológico según los estándares del PMBOK[cite: 49]. & 5 & 3 & Neutral $\rightarrow$ Partidario & \textbf{Mantener satisfecho:} Entregas estructuradas y sustentación[cite: 49]. \\ \hline
+\textbf{Operario de Almacén} & Usuario Clave & Registro ágil de lotes y visualización clara de alertas ROP[cite: 49, 51]. & 3 & 4 & Neutral $\rightarrow$ Partidario & \textbf{Mantener informado:} Talleres de capacitación práctica[cite: 49]. \\ \hline
+\textbf{Jefe de Compras} & Usuario Clave & Cálculo automático de Landed Cost y sugerencias de compra[cite: 49]. & 3 & 5 & Partidario & \textbf{Consultar y validar:} Aprobación de órdenes y costeo[cite: 49]. \\ \hline
+\textbf{Cajero / Ventas} & Operador POS & Rapidez en la descarga de stock y venta sin caídas de red[cite: 49]. & 2 & 4 & Neutral $\rightarrow$ Partidario & \textbf{Mantener informado:} Pruebas de usabilidad en interfaz[cite: 49]. \\ \hline
+\textbf{Proveedores Locales} & Externos & Órdenes de compra legibles con tiempos de entrega claros[cite: 49]. & 2 & 3 & Neutral & \textbf{Monitorear:} Estandarización de formatos comerciales[cite: 49]. \\ \hline
+\end{tabularx}
+\caption{Registro Ampliado de Interesados del Sistema VENTO}
+\end{table}
+
+% ==============================================================================
+% ANEXO B: TRAZABILIDAD ACTA DE CONSTITUCIÓN -> PLAN DE DIRECCIÓN
+% ==============================================================================
+\section*{Anexo B. Matriz de Trazabilidad: Project Charter $\rightarrow$ Plan de Dirección}
+\addcontentsline{toc}{section}{Anexo B. Matriz de Trazabilidad: Project Charter $\rightarrow$ Plan de Dirección}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{|P{4.2cm}|X|c|}
+\hline
+\rowcolor{azulUNA}
+\textbf{\color{white}Elemento del Acta (Project Charter)} & \textbf{\color{white}Artefacto Derivado en el Plan de Dirección (PMBOK)} & \textbf{\color{white}Capítulo del Plan} \\ \hline
+Objetivos de alcance y requerimientos funcionales & Enunciado del Alcance y Estructura de Desglose del Trabajo (EDT/WBS)[cite: 49] & Cap. 3.1 \\ \hline
+Cronograma de hitos y plazo de 18 semanas & Cronograma Maestro de Actividades y Diagrama de Red de Ruta Crítica[cite: 49] & Cap. 3.2 \\ \hline
+Presupuesto total S/ 40,000.00 PEN y contingencia & Línea Base de Costos (S/ 38,095.24) y Curva S de Valor Ganado (EVM)[cite: 49] & Cap. 3.3 \\ \hline
+Riesgos iniciales de alto nivel & Registro y Plan de Gestión de Riesgos (Matriz Probabilidad $\times$ Impacto)[cite: 49] & Cap. 4.6 \\ \hline
+Criterios de éxito y calidad transaccional & Plan de Gestión de la Calidad y Matriz de Pruebas Unitarias / QA[cite: 49, 52] & Cap. 4.4 \\ \hline
+Asignación de roles de los 4 integrantes & Plan de Recursos Humanos y Matriz de Asignación de Responsabilidades (RACI)[cite: 49] & Cap. 4.5 \\ \hline
+Registro de Interesados (Anexo A) & Plan de Involucramiento de Interesados y Plan de Comunicaciones[cite: 49] & Cap. 4.7 y 4.8 \\ \hline
+Enfoque metodológico híbrido (Scrum + PMBOK) & Ciclo de Vida del Proyecto y Gobernanza de Puertas de Control (Gates G1--G5)[cite: 49] & Cap. 2.0 \\ \hline
+\end{tabularx}
+\caption{Trazabilidad entre el Acta de Constitución y el Plan de Dirección del Proyecto VENTO}
+\end{table}
+
+\end{document}

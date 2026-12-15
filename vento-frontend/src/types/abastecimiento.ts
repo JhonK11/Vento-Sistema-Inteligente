@@ -15,7 +15,12 @@ export interface Pronostico {
     costo_promedio_pen: number | null; lead_time_dias: number; proveedor: string;
     id_proveedor: number | null; peso_kg: number; volumen_m3: number;
   };
-  parametros_modelo: { algoritmo: string; nivel_servicio_porcentaje: number };
+  parametros_modelo: {
+    algoritmo: string;
+    nivel_servicio_porcentaje: number;
+    aic?: number | null;
+    mae_insample?: number | null;
+  };
   calidad_datos: { estado: 'SIN_VENTAS' | 'LIMITADO' | 'SUFICIENTE'; dias_historial: number;
     dias_con_ventas: number; fecha_corte: string; advertencia: string };
   metricas_pronostico: { demanda_diaria_promedio: number; demanda_total_proyectada: number;

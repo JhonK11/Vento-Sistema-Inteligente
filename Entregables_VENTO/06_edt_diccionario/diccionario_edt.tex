@@ -1,0 +1,258 @@
+\documentclass[11pt, a4paper]{article}
+
+% ==============================================================================
+% PREÁMBULO: Requiere paquetes_unificados.tex en el mismo directorio
+% ==============================================================================
+\input{paquetes_unificados}
+
+\geometry{left=1.9cm, right=1.9cm, top=2.5cm, bottom=2.3cm, headheight=18pt}
+
+% Colores semánticos complementarios
+\definecolor{grisFondo}{RGB}{248, 250, 252}
+\definecolor{verdeExito}{RGB}{16, 185, 129}
+\definecolor{ambarAlerta}{RGB}{217, 119, 6}
+\definecolor{rojoCritico}{RGB}{220, 38, 38}
+
+\setlength{\emergencystretch}{3em}
+
+\fancyhf{}
+\fancyhead[L]{\footnotesize\textcolor{grisTexto}{\textbf{VENTO} --- Diccionario de la EDT / WBS (7 Paquetes y 23 Componentes)}}
+\fancyhead[C]{\footnotesize\textcolor{grisTexto}{FINESI --- UNA Puno}}
+\fancyhead[R]{\footnotesize\textcolor{grisTexto}{EST315 $\cdot$ Línea Base del Alcance (PMBOK 5.4)}}
+\fancyfoot[L]{\footnotesize\textcolor{grisTexto}{Comercial Qori Import S.A.C. $\cdot$ El Capibarismo}}
+\fancyfoot[C]{\footnotesize\textbf{\textcolor{azulUNA}{\thepage}}}
+\fancyfoot[R]{\footnotesize\textcolor{grisTexto}{Corte de Auditoría: 13/11/2026}}
+
+\begin{document}
+
+% ==============================================================================
+% PORTADA DEL DICCIONARIO DE LA EDT / WBS
+% ==============================================================================
+\begin{titlepage}
+    \thispagestyle{empty}
+    \begin{center}
+        \vspace*{0.2cm}
+        {\LARGE\bfseries\textcolor{azulUNA}{UNIVERSIDAD NACIONAL DEL ALTIPLANO}}\\[0.2cm]
+        {\large\bfseries\textcolor{grisTexto}{FACULTAD DE INGENIERÍA ESTADÍSTICA E INFORMÁTICA}}\\[0.15cm]
+        {\normalsize\itshape\textcolor{grisTexto}{Escuela Profesional de Ingeniería Estadística e Informática}}\\[0.45cm]
+
+        \textcolor{azulClaro}{\rule{0.88\linewidth}{1.5pt}}\\[0.35cm]
+
+        {\normalsize\bfseries\textcolor{azulClaro}{CURSO: GESTIÓN DE PROYECTOS TICS (EST315) --- LÍNEA BASE DEL ALCANCE}}\\[0.3cm]
+
+        {\LARGE\bfseries\textcolor{azulUNA}{DICCIONARIO MAESTRO DE LA ESTRUCTURA DE\\ DESGLOSE DEL TRABAJO (EDT / WBS v1.1)}}\\[0.2cm]
+        {\large\bfseries\textcolor{grisTexto}{Especificación Técnica, Financiera y de Calidad de los 7 Paquetes y 23 Componentes}}\\
+        {\normalsize\itshape\textcolor{grisTexto}{Homologado con la Auditoría Física del Código Fuente (\texttt{PROJECT\_STATUS.md}) al 13/11/2026}}\\[0.4cm]
+
+        \fcolorbox{azulUNA}{grisFondo}{%
+            \parbox{0.92\linewidth}{%
+                \centering\vspace{0.22cm}
+                {\Large\bfseries\textcolor{azulUNA}{SISTEMA INTELIGENTE VENTO}}\\[0.12cm]
+                {\normalsize\textbf{FastAPI 0.141.1 (14 Routers / 46 Rutas) + React 19.2.8 (16 Vistas TSX) + MySQL 8.0.46 (9 Triggers ACID y SPs) + Motor Predictivo ARIMA $(1,1,1)$}}\\[0.12cm]
+                {\small\textcolor{grisTexto}{Cliente: \textbf{Comercial Qori Import S.A.C.} $\cdot$ Sponsor: \textbf{Carlos Mendoza Rojas}}}\\[0.08cm]
+                {\footnotesize\textbf{\textcolor{azulClaro}{BAC Neto de Paquetes: S/ 36,536.80 PEN $\cdot$ Reserva Contingencia: S/ 3,463.20 PEN $\cdot$ Total: S/ 40,000.00 PEN}}}
+                \vspace{0.22cm}
+            }%
+        }
+
+        \vfill
+
+        {\large\bfseries\textcolor{azulUNA}{EQUIPO RESPONSABLE DE LA LÍNEA BASE: ``EL CAPIBARISMO''}}\\[0.2cm]
+
+        \renewcommand{\arraystretch}{1.28}
+        \footnotesize
+        \begin{tabular}{|>{\bfseries\color{azulUNA}}p{4.5cm}|p{6.5cm}|p{3.2cm}|}
+            \hline
+            \rowcolor{azulUNA}
+            \textcolor{white}{\textbf{Integrante del Equipo}} & \textcolor{white}{\textbf{Responsabilidad sobre la EDT / WBS (RACI v1.1)}} & \textcolor{white}{\textbf{Periodo}} \\ \hline
+            Roy Anthony Quispe Alave & Project Manager (PM), Aprobador de Paquetes 1.0 y 2.0 \textit{(Asume autoría WBS desde el 23/10/2026)} & 04/09/2026 -- 08/01/2027 \\ \hline
+            Paul Edward Mamani Vilca & Especialista Técnico, Responsable de Paquetes 3.0, 4.0 y 6.0 (Arquitectura, API, React, BD y Docker) & 04/09/2026 -- 08/01/2027 \\ \hline
+            Jhon Kenedy Chambi Chambi & Gestor de Calidad (QA) y Comunicaciones, Responsable de Paquetes 5.0 y 7.0 (Pruebas y Capacitación) & 04/09/2026 -- 08/01/2027 \\ \hline
+            Freddy Pancca Parillo & Analista de Alcance Inicial \textit{(Elaboró versión base v1.0 de la EDT en Fases F1--F2)} & 04/09/2026 -- 23/10/2026 \\ \hline
+        \end{tabular}
+        \normalsize
+
+        \vfill
+
+        \renewcommand{\arraystretch}{1.2}
+        \small
+        \begin{tabular}{>{\bfseries\color{azulUNA}}r p{9.6cm}}
+            Docente Revisor: & Ing. Renzo Apaza Cutipa \\
+            Fecha de Línea Base v1.0: & Viernes 18/09/2026 (Puerta de Fase H1) \\
+            Actualización Vigente v1.1: & Viernes 13/11/2026 (Semana 11 --- Puerta de Fase H4) \\
+        \end{tabular}
+
+        \vspace{0.35cm}
+        \textcolor{azulClaro}{\rule{0.75\linewidth}{0.8pt}}\\[0.12cm]
+        {\normalsize\bfseries\textcolor{azulUNA}{Puno, Perú --- Noviembre 2026}}
+    \end{center}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ==============================================================================
+% SECCIÓN 1: DIAGRAMA JERÁRQUICO Y RESUMEN FINANCIERO DE LA EDT/WBS
+% ==============================================================================
+\section{Arquitectura de Desglose del Trabajo (EDT / WBS) y Resumen Presupuestal}
+
+En cumplimiento del proceso \textbf{5.4 Crear la EDT/WBS} del PMBOK, el alcance total del proyecto \textbf{VENTO} se descompone bajo la regla del $100\,\%$ en \textbf{7 paquetes de control} y \textbf{23 componentes entregables}.
+
+% --- DIAGRAMA TIKZ DE LA EDT/WBS ---
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=0.4cm and 0.18cm,
+    root/.style={rectangle, rounded corners=3pt, draw=azulUNA, fill=azulUNA, text=white, font=\scriptsize\bfseries\sffamily, align=center, minimum width=9.0cm, minimum height=0.7cm},
+    pkg/.style={rectangle, rounded corners=2pt, draw=azulClaro, fill=azulClaro!12, text=azulUNA, font=\tiny\bfseries\sffamily, align=center, text width=2.12cm, minimum height=0.95cm},
+    sub/.style={rectangle, draw=grisTexto!55, fill=white, text=grisTexto, font=\tiny\sffamily, align=left, text width=2.12cm, inner sep=2.2pt}
+]
+    \node[root] (p0) {PROYECTO VENTO --- LÍNEA BASE DEL ALCANCE (100\%)\\BAC Base: S/ 36,536.80 + Contingencia: S/ 3,463.20 = S/ 40,000.00 PEN};
+
+    \node[pkg, below=0.55cm of p0, xshift=-7.0cm] (p1) {1.0 Gestión del Proyecto\\(S/ 4,060.00)};
+    \node[pkg, right=of p1] (p2) {2.0 Requisitos y Alcance\\(S/ 2,400.00)};
+    \node[pkg, right=of p2] (p3) {3.0 Diseño y UX/UI\\(S/ 3,659.00)};
+    \node[pkg, right=of p3] (p4) {4.0 Construcción Core\\(S/ 18,298.80)};
+    \node[pkg, right=of p4] (p5) {5.0 Pruebas QA y Seg.\\(S/ 4,059.00)};
+    \node[pkg, right=of p5] (p6) {6.0 Despliegue Docker\\(S/ 2,030.00)};
+    \node[pkg, right=of p6] (p7) {7.0 Capacitación/Cierre\\(S/ 2,030.00)};
+
+    \foreach \i in {1,...,7} {
+        \draw[azulUNA, thick] (p0.south) -- ++(0,-0.25cm) -| (p\i.north);
+    }
+
+    \node[sub, below=0.22cm of p1] (s1) {\textbf{1.1} Charter y KO\\\textbf{1.2} Plan Dir. v1.1\\\textbf{1.3} Control EVM/CCB};
+    \node[sub, below=0.22cm of p2] (s2) {\textbf{2.1} 13 REQ/RNF\\\textbf{2.2} Validación 5 roles\\\textbf{2.3} Línea Base EDT};
+    \node[sub, below=0.22cm of p3] (s3) {\textbf{3.1} Arquitectura SAD\\\textbf{3.2} Prototipos V1--V8\\\textbf{3.3} Swagger OpenAPI};
+    \node[sub, below=0.22cm of p4] (s4) {\textbf{4.1} API (46 rutas)\\\textbf{4.2} React (16 vistas)\\\textbf{4.3} MySQL (9 Triggers)\\\textbf{4.4} Auth JWT/RBAC\\\textbf{4.5} Motor ARIMA/ROP};
+    \node[sub, below=0.22cm of p5] (s5) {\textbf{5.1} 48+8 Tests QA\\\textbf{5.2} Estrés/Concurrencia\\\textbf{5.3} Auditoría RNF-04\\\textbf{5.4} Remediación DT};
+    \node[sub, below=0.22cm of p6] (s6) {\textbf{6.1} Docker Compose\\\textbf{6.2} Saneamiento .env\\\textbf{6.3} Smoke Test Prod};
+    \node[sub, below=0.22cm of p7] (s7) {\textbf{7.1} Cap. 11 Usuarios\\\textbf{7.2} Manuales y Cierre};
+
+    \foreach \i in {1,...,7} {
+        \draw[azulClaro, thick] (p\i.south) -- (s\i.north);
+    }
+\end{tikzpicture}
+\caption{Árbol Jerárquico de la EDT/WBS del Proyecto VENTO con Costos Base Asignados}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.26}
+\begin{tabularx}{\textwidth}{|c|p{4.3cm}|c|c|r|r|c|}
+\hline
+\rowcolor{azulUNA}
+\textbf{\color{white}Cód.} & \textbf{\color{white}Paquete de Nivel Superior (Cuenta de Control)} & \textbf{\color{white}N.º Comp.} & \textbf{\color{white}Aprobador (A)} & \textbf{\color{white}Costo Base (S/)} & \textbf{\color{white}\% BAC} & \textbf{\color{white}Avance al 13/11} \\ \hline
+\textbf{1.0} & Gestión y Gobernanza del Proyecto & 3 & Roy Anthony & 4,060.00 & 11.11\,\% & 75\,\% (En curso) \\ \hline
+\textbf{2.0} & Levantamiento de Requisitos y Alcance & 3 & Roy Anthony & 2,400.00 & 6.57\,\% & \textcolor{verdeExito}{\textbf{100\,\% (Cerrado)}} \\ \hline
+\textbf{3.0} & Diseño Técnico, Arquitectura y UX/UI & 3 & Paul Edward & 3,659.00 & 10.01\,\% & \textcolor{verdeExito}{\textbf{100\,\% (Cerrado)}} \\ \hline
+\textbf{4.0} & Construcción del Sistema (Backend, UI, BD y ARIMA) & 5 & Paul Edward & 18,298.80 & 50.08\,\% & \textcolor{azulClaro}{\textbf{95\,\% (Corte H4)}} \\ \hline
+\textbf{5.0} & Pruebas Integradas, Seguridad y Remediación QA & 4 & Jhon Kenedy & 4,059.00 & 11.11\,\% & 45\,\% (56 tests OK) \\ \hline
+\textbf{6.0} & Despliegue Productivo en Docker Compose & 3 & Paul Edward & 2,030.00 & 5.56\,\% & 15\,\% (Prep. .env) \\ \hline
+\textbf{7.0} & Capacitación Operativa y Transferencia & 2 & Jhon / Roy & 2,030.00 & 5.56\,\% & 0\,\% (Sem. 18) \\ \hline
+\rowcolor{grisFondo}
+\multicolumn{2}{|l|}{\textbf{\color{azulUNA}TOTAL LÍNEA BASE DE DESEMPEÑO DE COSTOS (BAC NETO)}} & \textbf{23} & \textbf{El Capibarismo} & \textbf{36,536.80} & \textbf{100.00\,\%} & \textbf{EV: S/ 24,100.00} \\ \hline
+\end{tabularx}
+\caption{Distribución Presupuestal y Estado de Avance Físico por Cuenta de Control al 13/11/2026}
+\end{table}
+
+\newpage
+
+% ==============================================================================
+% SECCIÓN 2: FICHAS DESCRIPTIVAS DE LOS 23 COMPONENTES DEL DICCIONARIO EDT
+% ==============================================================================
+\section{Fichas Descriptivas de los 23 Componentes del Diccionario de la EDT}
+
+La siguiente matriz maestra detalla cada uno de los \textbf{23 paquetes de trabajo} con su código EDT, requisitos trazados, artefactos verificados en el código fuente (\texttt{vento-backend/}, \texttt{vento-frontend/} y \texttt{BD vento/}), criterios objetivos de aceptación, programación en el calendario real (04/09/2026 al 08/01/2027) y estado auditado en la Semana 11:
+
+\vspace{0.15cm}
+\renewcommand{\arraystretch}{1.32}
+\scriptsize
+\begin{longtable}{|c|p{2.9cm}|p{5.5cm}|p{3.9cm}|p{2.0cm}|}
+\hline
+\rowcolor{azulUNA}
+\textbf{\color{white}Cód.} & \textbf{\color{white}Componente / Rol RACI}} & \textbf{\color{white}Descripción Técnica y Evidencia Física en Repositorio} & \textbf{\color{white}Criterio de Aceptación y Calidad (DoD)} & \textbf{\color{white}Fechas / Costo / Estado}} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{azulUNA}
+\textbf{\color{white}Cód.} & \textbf{\color{white}Componente / Rol RACI}} & \textbf{\color{white}Descripción Técnica y Evidencia Física en Repositorio} & \textbf{\color{white}Criterio de Aceptación y Calidad (DoD)} & \textbf{\color{white}Fechas / Costo / Estado}} \\ \hline
+\endhead
+
+% --- PAQUETE 1.0 ---
+\rowcolor{azulClaro!12}
+\multicolumn{5}{|l|}{\textbf{\color{azulUNA}CUENTA DE CONTROL 1.0: GESTIÓN Y GOBERNANZA DEL PROYECTO (S/ 4,060.00 PEN)}} \\ \hline
+
+\textbf{1.1} & \textbf{Acta de Constitución y Kick-off} \newline \textit{A: Sponsor / R: Roy} & Elaboración del Business Case a 3 años ($\text{VAN} = +\text{S/ } 3,231.28$, $\text{ROI} = 32.8\,\%$), Project Charter v1.0 y sesión de inicio (\texttt{ACTA-KO-01}). & Charter firmado por el Sponsor y registro de interesados clasificado por Poder/Interés. & 04/09 -- 11/09/26 \newline \textbf{S/ 1,200.00} \newline \textcolor{verdeExito}{\textbf{100\,\% Completado}} \\ \hline
+
+\textbf{1.2} & \textbf{Plan de Dirección y Subsidiarios} \newline \textit{A: Sponsor / R: Roy} & Integración de las 3 líneas base (Alcance, Cronograma de 18 semanas y Costos) y los 9 planes subsidiarios PMBOK. Actualizado a v1.1 tras la Semana 8. & Aprobación en Puerta $H1$ y sincronización de matriz RACI v1.1 con 3 miembros activos. & 07/09 -- 18/09/26 \newline \textbf{S/ 1,460.00} \newline \textcolor{verdeExito}{\textbf{100\,\% Completado}} \\ \hline
+
+\textbf{1.3} & \textbf{Control EVM, Cambios y Cierre} \newline \textit{A/R: Roy / R: Jhon} & Monitoreo en sesiones lunes-martes-viernes, actas de reunión, Comités de Cambios (\texttt{SC-01}, \texttt{SC-02}), auditoría \texttt{PROJECT\_STATUS.md} y expediente de cierre. & Reportes EVM en Puertas $H1$--$H6$ con $\text{SPI}, \text{CPI} \ge 0.95$ y archivo completo en Git/Drive. & 04/09/26 -- 08/01/27 \newline \textbf{S/ 1,400.00} \newline \textcolor{azulClaro}{\textbf{65\,\% En Ejecución}} \\ \hline
+
+% --- PAQUETE 2.0 ---
+\rowcolor{azulClaro!12}
+\multicolumn{5}{|l|}{\textbf{\color{azulUNA}CUENTA DE CONTROL 2.0: REQUISITOS Y LÍNEA BASE DEL ALCANCE (S/ 2,400.00 PEN)}} \\ \hline
+
+\textbf{2.1} & \textbf{Matriz de Requisitos (REQ/RNF)} \newline \textit{A/R: Roy (ini: Freddy)} & Especificación de los 9 requisitos funcionales (\texttt{REQ-01} a \texttt{REQ-09}) y 4 no funcionales (\texttt{RNF-01} a \texttt{RNF-04}), más el registro de \texttt{REQ-10} para Fase 2. & 13 requisitos documentados con prioridad, fuente y criterio cuantitativo verificable. & 04/09 -- 15/09/26 \newline \textbf{S/ 1,200.00} \newline \textcolor{verdeExito}{\textbf{100\,\% Completado}} \\ \hline
+
+\textbf{2.2} & \textbf{Validación Funcional por Rol} \newline \textit{A/R: Roy / C: 5 Roles} & Mesas de trabajo con Gerencia, Administración, Compras, Almacén y Ventas para validar reglas de Kardex, caja y abastecimiento. & Actas de conformidad suscritas por los 5 líderes de área del cliente piloto. & 11/09 -- 18/09/26 \newline \textbf{S/ 700.00} \newline \textcolor{verdeExito}{\textbf{100\,\% Completado}} \\ \hline
+
+\textbf{2.3} & \textbf{Línea Base del Alcance y EDT} \newline \textit{A/R: Roy (ini: Freddy)} & Enunciado del alcance, desglose en 7 paquetes y redacción del presente Diccionario de 23 componentes verificables. & 100\,\% del alcance cubierto sin solapamientos y aprobado en la Puerta $H1$. & 14/09 -- 18/09/26 \newline \textbf{S/ 500.00} \newline \textcolor{verdeExito}{\textbf{100\,\% Completado}} \\ \hline
+
+% --- PAQUETE 3.0 ---
+\rowcolor{azulClaro!12}
+\multicolumn{5}{|l|}{\textbf{\color{azulUNA}CUENTA DE CONTROL 3.0: DISEÑO TÉCNICO, ARQUITECTURA Y UX/UI (S/ 3,659.00 PEN)}} \\ \hline
+
+\textbf{3.1} & \textbf{Documento de Arquitectura (SAD)} \newline \textit{A/R: Paul / C: Roy} & Diseño desacoplado en 4 capas: React 19.2.8 + FastAPI 0.141.1 + SQLAlchemy 2.0.54 + MySQL 8.0.46 InnoDB y contenedores Docker. & SAD aprobado en Puerta $H2$ y homologado con las decisiones de orquestación en Python. & 21/09 -- 28/09/26 \newline \textbf{S/ 1,459.00} \newline \textcolor{verdeExito}{\textbf{100\,\% Completado}} \\ \hline
+
+\textbf{3.2} & \textbf{Guía Visual y Prototipos V1--V8} \newline \textit{A/R: Paul / C: Roles} & Diseño de interfaces de alta fidelidad (sistema de diseño TailwindCSS v4, paleta corporativa y flujos de POS, Caja y Kardex). & Prototipos aprobados por Compras, Almacén y Ventas sin alertas nativas del navegador (\texttt{RNF-03}). & 23/09 -- 02/10/26 \newline \textbf{S/ 1,200.00} \newline \textcolor{verdeExito}{\textbf{100\,\% Completado}} \\ \hline
+
+\textbf{3.3} & \textbf{Contrato de API (Swagger OpenAPI)} \newline \textit{A/R: Paul} & Especificación interactiva en \texttt{/docs} para las 46 rutas distribuidas en los 14 routers de \texttt{vento-backend/routers/}. & Esquemas Pydantic publicados y validados antes de la integración con React. & 28/09 -- 02/10/26 \newline \textbf{S/ 1,000.00} \newline \textcolor{verdeExito}{\textbf{100\,\% Completado}} \\ \hline
+
+% --- PAQUETE 4.0 ---
+\rowcolor{azulClaro!12}
+\multicolumn{5}{|l|}{\textbf{\color{azulUNA}CUENTA DE CONTROL 4.0: CONSTRUCCIÓN DEL SISTEMA CORE (S/ 18,298.80 PEN)}} \\ \hline
+
+\textbf{4.1} & \textbf{API REST FastAPI por Dominio} \newline \textit{A/R: Paul} & Implementación de 14 routers (\texttt{auth}, \texttt{caja}, \texttt{ventas}, \texttt{compras}, \texttt{productos}, \texttt{movimientos}, \texttt{predicciones}, \texttt{consultas}, \texttt{proveedores}, \texttt{dashboard}, \texttt{usuarios}, \texttt{catalogos}, \texttt{reportes}, \texttt{configuracion}). & \textbf{46 rutas físicas activas} en \texttt{main.py}, generación de tickets PDF A6 (\texttt{ReportLab}) y consulta en vivo SUNAT/RENIEC. & 05/10 -- 23/10/26 \newline \textbf{S/ 5,200.00} \newline \textcolor{verdeExito}{\textbf{100\,\% Operativo}} \\ \hline
+
+\textbf{4.2} & \textbf{Frontend React 19 + TypeScript} \newline \textit{A/R: Paul} & Construcción de las \textbf{16 pantallas físicas} en \texttt{src/pages/}: \texttt{Login}, \texttt{Dashboard}, \texttt{Inventario}, \texttt{Catalogo}, \texttt{ProductoDetalle}, \texttt{Kardex}, \texttt{Movimientos}, \texttt{Caja}, \texttt{NuevaVenta}, \texttt{HistorialVentas}, \texttt{Proveedores}, \texttt{Importaciones}, \texttt{Predicciones}, \texttt{Reportes}, \texttt{Usuarios} y \texttt{Configuracion}. & Compilación limpia \texttt{tsc -b \&\& vite build} con \textbf{0 errores de TypeScript}, estado en Zustand y caché en TanStack Query. & 26/10 -- 13/11/26 \newline \textbf{S/ 5,498.80} \newline \textcolor{verdeExito}{\textbf{100\,\% Operativo}} \\ \hline
+
+\textbf{4.3} & \textbf{Modelo SQL MySQL 8.0 y Triggers} \newline \textit{A/R: Paul} & Esquema relacional en \texttt{localhost:3306/vento} con \textbf{9 Triggers activos} (\texttt{trg\_movinv\_before\_insert} con \texttt{FOR UPDATE} y \texttt{SIGNAL '45000'}, \texttt{trg\_movinv\_after\_insert\_lote} y 7 de auditoría) más SP \texttt{sp\_registrar\_compra}. & Bloqueo automático de saldos negativos verificado; pendiente enlazar \texttt{sp\_calcular\_costo\_aterrizado} (\texttt{DT-05}). & 05/10 -- 13/11/26 \newline \textbf{S/ 3,800.00} \newline \textcolor{azulClaro}{\textbf{90\,\% (Ajuste P1)}} \\ \hline
+
+\textbf{4.4} & \textbf{Seguridad JWT, BCrypt y 5 Roles} \newline \textit{A/R: Paul} & Cifrado \texttt{BCrypt 5.0}, tokens \texttt{PyJWT} (1440 min) y componente \texttt{ProtectedRoute.tsx} con redirección por rol y vista de Acceso Denegado (403). & 5 roles (\texttt{ADMINISTRADOR}, \texttt{GERENCIA}, \texttt{VENTAS}, \texttt{COMPRAS}, \texttt{ALMACEN}) restringidos correctamente. & 05/10 -- 30/10/26 \newline \textbf{S/ 1,800.00} \newline \textcolor{verdeExito}{\textbf{100\,\% Operativo}} \\ \hline
+
+\textbf{4.5} & \textbf{Motor Analítico ROP, ABC y ARIMA} \newline \textit{A/R: Paul} & Servicio \texttt{services/abastecimiento.py} con $\text{ARIMA}(1,1,1)$ en \texttt{Statsmodels}, fallback automático a media móvil ($<28$ días), cálculo de $SS$, $ROP$, criticidad y exportación Excel con \texttt{openpyxl}. & Gráficas con bandas de confianza en \texttt{Predicciones.tsx} (\texttt{Recharts}) y $\text{MAPE} \le 15\,\%$. & 02/11 -- 13/11/26 \newline \textbf{S/ 2,000.00} \newline \textcolor{verdeExito}{\textbf{100\,\% Operativo}} \\ \hline
+
+% --- PAQUETE 5.0 ---
+\rowcolor{azulClaro!12}
+\multicolumn{5}{|l|}{\textbf{\color{azulUNA}CUENTA DE CONTROL 5.0: PRUEBAS INTEGRADAS, SEGURIDAD Y REMEDIACIÓN QA (S/ 4,059.00 PEN)}} \\ \hline
+
+\textbf{5.1} & \textbf{Pruebas Automatizadas y Funcionales} \newline \textit{A: Roy / R: Jhon} & Batería automatizada: \textbf{48 pruebas unitarias en Backend} (\texttt{unittest discover tests}) y \textbf{8 pruebas de consistencia monetaria y caja en Frontend} (\texttt{node --test}), más validación con 450 SKUs. & 56/56 pruebas automáticas superadas al 13/11/2026 y ejecución de casos UAT por rol. & 09/11 -- 04/12/26 \newline \textbf{S/ 1,359.00} \newline \textcolor{azulClaro}{\textbf{70\,\% En Ejecución}} \\ \hline
+
+\textbf{5.2} & \textbf{Pruebas de Integración y Estrés} \newline \textit{A: Roy / R: Paul} & Ejecución de 3 corridas continuas de 100 transacciones (compra $\to$ kardex $\to$ caja $\to$ venta POS $\to$ dashboard) verificando bloqueos \texttt{FOR UPDATE} e idempotencia SHA-256. & 0 descuadres contables entre \texttt{inventario.stock\_actual} y el historial de \texttt{movimientos\_inventario}. & 23/11 -- 08/12/26 \newline \textbf{S/ 1,100.00} \newline \textit{En preparación} \\ \hline
+
+\textbf{5.3} & \textbf{Auditoría de Seguridad (RNF-04)} \newline \textit{A: Roy / R: Paul, Jhon} & Inspección estática de código (\texttt{PROJECT\_STATUS.md} del 13/11/2026) que detectó los hallazgos \texttt{DT-01} (\texttt{database.py}), \texttt{DT-02} (\texttt{auth.py}) y \texttt{DT-03} (\texttt{Importaciones.tsx}). & Emisión del reporte de auditoría y verificación de ausencia de secretos en el repositorio antes de $H5$. & 13/11 -- 27/11/26 \newline \textbf{S/ 800.00} \newline \textcolor{ambarAlerta}{\textbf{Auditado Hoy (P0)}} \\ \hline
+
+\textbf{5.4} & \textbf{Remediación de Deuda Técnica y Datos} \newline \textit{A: Roy / R: Paul, Jhon} & Cierre de hallazgos \texttt{DT-01} a \texttt{DT-06} (volcado \texttt{mysqldump --routines --triggers}, conexión de \texttt{sp\_calcular\_costo\_aterrizado}) y regularización física de 14 SKUs con stock negativo histórico. & Dump SQL completo versionado en \texttt{BD vento/} y acta de ajuste de inventario firmada. & 16/11 -- 11/12/26 \newline \textbf{S/ 800.00} \newline \textcolor{ambarAlerta}{\textbf{En Desarrollo P0/P1}} \\ \hline
+
+% --- PAQUETE 6.0 ---
+\rowcolor{azulClaro!12}
+\multicolumn{5}{|l|}{\textbf{\color{azulUNA}CUENTA DE CONTROL 6.0: DESPLIEGUE PRODUCTIVO EN DOCKER COMPOSE (S/ 2,030.00 PEN)}} \\ \hline
+
+\textbf{6.1} & \textbf{Orquestación Docker Compose} \newline \textit{A: Sponsor / R: Paul} & Configuración de contenedores aislados para MySQL 8.0.46, FastAPI/Uvicorn y Frontend React/Nginx mediante \texttt{docker-compose.yml} con volúmenes persistentes. & Levantamiento completo del ecosistema con un solo comando sin errores de red ni dependencias. & 14/12 -- 21/12/26 \newline \textbf{S/ 930.00} \newline \textit{Programado (F7)} \\ \hline
+
+\textbf{6.2} & \textbf{Saneamiento de Entorno (\texttt{.env})} \newline \textit{A: Sponsor / R: Paul} & Separación estricta de \texttt{.env.production}, rotación de \texttt{SECRET\_KEY} JWT de 256 bits, eliminación del fallback \texttt{nikobrenda232} y restricción de orígenes CORS. & Cumplimiento del 100\,\% del requisito \texttt{RNF-04} verificado en el servidor del cliente. & 18/12 -- 23/12/26 \newline \textbf{S/ 500.00} \newline \textit{Programado (F7)} \\ \hline
+
+\textbf{6.3} & \textbf{Prueba de Humo en Servidor Cliente} \newline \textit{A: Sponsor / R: Paul} & Verificación en vivo del flujo completo: login por rol, apertura de caja, compra, venta POS con ticket PDF A6, Kardex y pronóstico ARIMA. & 48 horas de operación continua con Uptime del $100\,\%$ y firma de conformidad técnica. & 24/12 -- 29/12/26 \newline \textbf{S/ 600.00} \newline \textit{Programado (F7)} \\ \hline
+
+% --- PAQUETE 7.0 ---
+\rowcolor{azulClaro!12}
+\multicolumn{5}{|l|}{\textbf{\color{azulUNA}CUENTA DE CONTROL 7.0: CAPACITACIÓN OPERATIVA Y TRANSFERENCIA (S/ 2,030.00 PEN)}} \\ \hline
+
+\textbf{7.1} & \textbf{Capacitación a 11 Usuarios por Rol} \newline \textit{A: Sponsor / R: Jhon} & Talleres prácticos presenciales para los 11 colaboradores de Qori Import (1 Admin, 1 Gerencia, 2 Compras, 3 Almacén y 4 Ventas POS). & Lista de asistencia firmada y evaluación práctica superada por los 11 usuarios operativos. & 30/12/26 -- 05/01/27 \newline \textbf{S/ 1,130.00} \newline \textit{Programado (F8)} \\ \hline
+
+\textbf{7.2} & \textbf{Manuales, Transferencia y Cierre H6} \newline \textit{A: Sponsor / R: Roy, Paul} & Entrega de manuales técnicos y de usuario por rol, transferencia de credenciales a Administración y suscripción del \texttt{ACTA-CIERRE-01}. & Puerta $H6$ aprobada sin observaciones el 08/01/2027 e inicio de medición de beneficios a 6 meses. & 04/01 -- 08/01/27 \newline \textbf{S/ 900.00} \newline \textit{Programado (F8)} \\ \hline
+\end{longtable}
+\normalsize
+
+\end{document}

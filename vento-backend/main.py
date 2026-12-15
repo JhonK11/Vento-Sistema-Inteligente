@@ -18,7 +18,7 @@ from fastapi.exceptions import RequestValidationError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 import re
 
-from routers import auth, productos, ventas, movimientos, dashboard, catalogos, proveedores, compras, reportes, usuarios, configuracion, predicciones, consultas, caja
+from routers import auth, productos, ventas, movimientos, dashboard, catalogos, proveedores, compras, reportes, usuarios, configuracion, predicciones, consultas, caja, alertas, utilidades
 
 app = FastAPI(title="Vento API", description="API robusta para el sistema VENTO")
 IMAGE_DIR.mkdir(parents=True, exist_ok=True)
@@ -128,3 +128,5 @@ app.include_router(usuarios.router)
 app.include_router(configuracion.router)
 app.include_router(predicciones.router)
 app.include_router(consultas.router)
+app.include_router(alertas.router)
+app.include_router(utilidades.router)

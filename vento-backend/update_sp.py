@@ -1,4 +1,4 @@
-﻿from database import engine
+from database import engine
 
 try:
     conn = engine.raw_connection()

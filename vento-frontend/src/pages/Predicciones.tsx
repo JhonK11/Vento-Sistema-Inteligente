@@ -6,7 +6,7 @@ import {
 } from 'recharts';
 import { 
   BrainCircuit, TrendingUp, AlertTriangle, CheckCircle, Package, 
-  ShoppingCart, Calendar, Sliders, ShieldAlert, Layers, ArrowUpRight, Download
+  ShoppingCart, Calendar, Sliders, ShieldAlert, Layers, ArrowUpRight, Download, FileText
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { api } from '../lib/axios';
@@ -53,7 +53,31 @@ export default function Predicciones() {
   const [nivelServicio, setNivelServicio] = useState<number>(0.95);
   const [activeTab, setActiveTab] = useState<'individual' | 'global'>('individual');
   const [exportando, setExportando] = useState(false);
+  const [exportandoSarima, setExportandoSarima] = useState<'pdf' | 'excel' | null>(null);
   const addToast = useUIStore(state => state.addToast);
+  const exportarSarima = async (formato: 'pdf' | 'excel') => {
+    if (!activeId) return;
+    setExportandoSarima(formato);
+    try {
+      const { data } = await api.get(`/predicciones/sarima/${activeId}/${formato}`, {
+        responseType: 'blob',
+        params: { dias_proyeccion: diasProyeccion, nivel_servicio: nivelServicio },
+      });
+      const url = URL.createObjectURL(data);
+      const enlace = document.createElement('a');
+      enlace.href = url;
+      enlace.download = `reporte_sarima_${pronostico?.producto.sku || activeId}.${formato === 'pdf' ? 'pdf' : 'xlsx'}`;
+      document.body.appendChild(enlace);
+      enlace.click();
+      enlace.remove();
+      URL.revokeObjectURL(url);
+      addToast(`Reporte IA SARIMA (${formato.toUpperCase()}) descargado.`, 'success');
+    } catch (error) {
+      addToast(apiError(error, 'No se pudo generar el reporte predictivo.'), 'error');
+    } finally {
+      setExportandoSarima(null);
+    }
+  };
   const exportarPlan = async () => {
     setExportando(true);
     try {
@@ -139,11 +163,11 @@ export default function Predicciones() {
               <BrainCircuit size={22} />
             </div>
             <h1 className="text-2xl font-black text-slate-800 tracking-tight">
-              Pronóstico de Demanda e Inventario Inteligente (ARIMA)
+              Pronóstico de Demanda e Inventario Inteligente (SARIMA / ARIMA)
             </h1>
           </div>
           <p className="text-slate-500 text-sm max-w-3xl">
-            Modelado predictivo autoregresivo (ARIMA) para estimación de ventas futuras, cálculo estocástico de Stock de Seguridad (SS) y Punto de Reorden (ROP).
+            Modelado predictivo estacional (SARIMA / ARIMA) para estimación de ventas futuras, cálculo estocástico de Stock de Seguridad (SS) y Punto de Reorden (ROP).
           </p>
         </div>
 
@@ -337,20 +361,40 @@ export default function Predicciones() {
                 <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2">
                   <div>
                     <h3 className="text-lg font-bold text-slate-800">
-                      Curva Temporal: Historial de Ventas vs. Pronóstico ARIMA
+                      Curva Temporal: Historial de Ventas vs. Pronóstico IA ({pronostico.parametros_modelo.algoritmo})
                     </h3>
                     <p className="text-xs text-slate-500">
-                      Banda estimada al {pronostico.parametros_modelo.nivel_servicio_porcentaje}%. Método: {pronostico.parametros_modelo.algoritmo}
+                      Banda estimada al {pronostico.parametros_modelo.nivel_servicio_porcentaje}%
+                      {pronostico.parametros_modelo.aic != null ? ` · AIC: ${pronostico.parametros_modelo.aic}` : ''}
+                      {pronostico.parametros_modelo.mae_insample != null ? ` · MAE: ${pronostico.parametros_modelo.mae_insample} uds` : ''}
                     </p>
                   </div>
-                  <div className="flex items-center gap-4 text-xs font-semibold">
+                  <div className="flex flex-wrap items-center gap-3 text-xs font-semibold">
+                    <button
+                      type="button"
+                      onClick={() => void exportarSarima('pdf')}
+                      disabled={exportandoSarima !== null}
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-purple-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-purple-700 disabled:opacity-50"
+                    >
+                      <FileText size={14} />
+                      {exportandoSarima === 'pdf' ? 'Generando PDF…' : 'Exportar PDF IA'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void exportarSarima('excel')}
+                      disabled={exportandoSarima !== null}
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-700 disabled:opacity-50"
+                    >
+                      <Download size={14} />
+                      {exportandoSarima === 'excel' ? 'Generando Excel…' : 'Excel IA'}
+                    </button>
                     <div className="flex items-center gap-1.5">
                       <div className="w-3 h-3 rounded-full bg-blue-600"></div>
                       <span className="text-slate-600">Ventas Reales</span>
                     </div>
                     <div className="flex items-center gap-1.5">
                       <div className="w-3 h-0.5 border-t-2 border-dashed border-amber-500"></div>
-                      <span className="text-slate-600">Pronóstico ARIMA</span>
+                      <span className="text-slate-600">Pronóstico IA</span>
                     </div>
                     <div className="flex items-center gap-1.5">
                       <div className="w-3 h-2 bg-amber-100 border border-amber-300 rounded-xs"></div>

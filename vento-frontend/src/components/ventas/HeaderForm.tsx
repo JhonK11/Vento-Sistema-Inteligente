@@ -26,15 +26,63 @@ export default function HeaderForm({
   onClienteAgregado
 }: HeaderFormProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [quickDoc, setQuickDoc] = useState("");
+  const [quickBusy, setQuickBusy] = useState(false);
+  const [quickError, setQuickError] = useState("");
   const [docNumero, setDocNumero] = useState("");
   const [docTipo, setDocTipo] = useState<"DNI" | "RUC">("DNI");
   const [searching, setSearching] = useState(false);
   const [searchResult, setSearchResult] = useState<{
     numero_documento: string; nombre_razon_social: string; direccion?: string;
-    estado?: string; condicion?: string;
+    estado?: string; condicion?: string; fuente?: string;
   } | null>(null);
   const [searchError, setSearchError] = useState("");
+  const [manualNombre, setManualNombre] = useState("");
   const [saving, setSaving] = useState(false);
+
+  const asignarYSeleccionar = async (tipo: "DNI" | "RUC", numero: string, nombre: string, direccion?: string) => {
+    const res = await api.post("/consultas/clientes/guardar-o-buscar", null, {
+      params: {
+        tipo_documento: tipo,
+        numero_documento: numero,
+        nombre_razon_social: nombre,
+        direccion: direccion || null,
+      },
+    });
+    const nuevoCliente = {
+      id_cliente: res.data.id_cliente,
+      nombre_razon_social: `${res.data.nombre_razon_social || nombre} (${tipo}: ${numero})`,
+    };
+    if (onClienteAgregado) onClienteAgregado(nuevoCliente);
+    setIdCliente(String(nuevoCliente.id_cliente));
+  };
+
+  const handleQuickLookup = async () => {
+    const clean = quickDoc.replace(/\D/g, "");
+    setQuickError("");
+    if (clean.length !== 8 && clean.length !== 11) {
+      setQuickError("Ingresa 8 dígitos (DNI) u 11 dígitos (RUC).");
+      return;
+    }
+    const tipo: "DNI" | "RUC" = clean.length === 8 ? "DNI" : "RUC";
+    setQuickBusy(true);
+    try {
+      const endpoint = tipo === "DNI" ? `/consultas/dni/${clean}` : `/consultas/ruc/${clean}`;
+      const res = await api.get(endpoint);
+      await asignarYSeleccionar(tipo, res.data.numero_documento, res.data.nombre_razon_social, res.data.direccion);
+      setQuickDoc("");
+    } catch (err: unknown) {
+      // Si RENIEC/SUNAT falla (ej. 429), abrir modal prellenado para registro manual rápido
+      setDocTipo(tipo);
+      setDocNumero(clean);
+      setManualNombre("");
+      setSearchResult(null);
+      setSearchError(apiError(err, "No se pudo consultar en línea. Ingresa el nombre abajo para registrarlo."));
+      setIsModalOpen(true);
+    } finally {
+      setQuickBusy(false);
+    }
+  };
 
   const handleConsultar = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
@@ -69,29 +117,32 @@ export default function HeaderForm({
     if (!searchResult) return;
     setSaving(true);
     try {
-      const res = await api.post("/consultas/clientes/guardar-o-buscar", null, {
-        params: {
-          tipo_documento: docTipo,
-          numero_documento: searchResult.numero_documento,
-          nombre_razon_social: searchResult.nombre_razon_social,
-          direccion: searchResult.direccion || null
-        }
-      });
-
-      const nuevoCliente = {
-        id_cliente: res.data.id_cliente,
-        nombre_razon_social: `${searchResult.nombre_razon_social} (${docTipo}: ${searchResult.numero_documento})`
-      };
-
-      if (onClienteAgregado) {
-        onClienteAgregado(nuevoCliente);
-      }
-      setIdCliente(String(nuevoCliente.id_cliente));
+      await asignarYSeleccionar(docTipo, searchResult.numero_documento, searchResult.nombre_razon_social, searchResult.direccion);
       setIsModalOpen(false);
       setSearchResult(null);
       setDocNumero("");
+      setManualNombre("");
     } catch (err: unknown) {
       setSearchError(apiError(err, "Error al asignar cliente."));
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleGuardarManual = async () => {
+    const clean = docNumero.replace(/\D/g, "");
+    const nom = manualNombre.trim();
+    if (!nom) return;
+    setSaving(true);
+    try {
+      await asignarYSeleccionar(docTipo, clean, nom);
+      setIsModalOpen(false);
+      setSearchError("");
+      setManualNombre("");
+      setDocNumero("");
+      setQuickDoc("");
+    } catch (err: unknown) {
+      setSearchError(apiError(err, "No se pudo registrar el cliente."));
     } finally {
       setSaving(false);
     }
@@ -127,17 +178,44 @@ export default function HeaderForm({
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-          <div className="flex justify-between items-center mb-1">
-            <label className="block text-xs font-bold uppercase tracking-wider text-slate-500">Cliente</label>
+        <div className="space-y-2">
+          <div className="flex justify-between items-center">
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-500">Cliente (Boleta / Factura)</label>
             <button
               type="button"
-              onClick={() => { setIsModalOpen(true); setSearchError(""); setSearchResult(null); }}
+              onClick={() => { setIsModalOpen(true); setSearchError(""); setSearchResult(null); setManualNombre(""); }}
               className="text-xs font-bold text-blue-600 hover:text-blue-800 flex items-center gap-1 transition-colors"
             >
-              <Search size={13} /> Consultar DNI / RUC
+              <Search size={13} /> Búsqueda avanzada
             </button>
           </div>
+          {/* Búsqueda rápida directa por DNI (8) o RUC (11) */}
+          <div className="flex gap-1.5">
+            <input
+              type="text"
+              maxLength={11}
+              value={quickDoc}
+              onChange={(e) => { setQuickDoc(e.target.value.replace(/\D/g, '')); setQuickError(""); }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  e.preventDefault();
+                  void handleQuickLookup();
+                }
+              }}
+              placeholder="DNI (8) o RUC (11) rápido…"
+              className="flex-1 rounded-xl border border-slate-200 bg-white px-3 py-2 font-mono text-xs font-bold text-slate-800 placeholder:font-sans placeholder:font-normal placeholder:text-slate-400 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+            />
+            <button
+              type="button"
+              onClick={() => void handleQuickLookup()}
+              disabled={quickBusy || !quickDoc}
+              className="inline-flex items-center gap-1 rounded-xl bg-blue-600 px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-blue-700 disabled:opacity-50"
+            >
+              {quickBusy ? <Loader2 size={14} className="animate-spin" /> : <Search size={14} />}
+              Buscar
+            </button>
+          </div>
+          {quickError && <p className="text-[11px] font-semibold text-red-600">{quickError}</p>}
           <select 
             value={idCliente} 
             onChange={e => setIdCliente(e.target.value)} 
@@ -239,8 +317,30 @@ export default function HeaderForm({
               </div>
 
               {searchError && (
-                <div className="p-3 bg-red-50 border border-red-200 rounded-xl text-xs font-medium text-red-700">
-                  {searchError}
+                <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl space-y-2.5">
+                  <p className="text-xs font-semibold text-amber-800">{searchError}</p>
+                  <div className="space-y-1.5 pt-1 border-t border-amber-200/70">
+                    <label className="block text-[11px] font-bold text-slate-700">
+                      Registro rápido manual ({docTipo}: {docNumero || '—'})
+                    </label>
+                    <div className="flex gap-2">
+                      <input
+                        type="text"
+                        value={manualNombre}
+                        onChange={(e) => setManualNombre(e.target.value)}
+                        placeholder="Nombre completo o Razón Social"
+                        className="flex-1 rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold text-slate-800 outline-none focus:border-blue-500"
+                      />
+                      <button
+                        type="button"
+                        disabled={saving || !manualNombre.trim() || !docNumero}
+                        onClick={() => void handleGuardarManual()}
+                        className="rounded-lg bg-slate-900 px-3 py-2 text-xs font-bold text-white hover:bg-blue-700 disabled:opacity-40"
+                      >
+                        Guardar
+                      </button>
+                    </div>
+                  </div>
                 </div>
               )}
 

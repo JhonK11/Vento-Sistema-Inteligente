@@ -1,0 +1,304 @@
+\documentclass[11pt, a4paper]{article}
+
+% ==============================================================================
+% PREÁMBULO: Requiere paquetes_unificados.tex en el mismo directorio
+% ==============================================================================
+\input{paquetes_unificados}
+
+\geometry{left=2.2cm, right=2.2cm, top=2.6cm, bottom=2.4cm, headheight=18pt}
+
+% Colores semánticos complementarios
+\definecolor{grisFondo}{RGB}{248, 250, 252}
+\definecolor{verdeExito}{RGB}{16, 185, 129}
+\definecolor{ambarAlerta}{RGB}{217, 119, 6}
+\definecolor{rojoCritico}{RGB}{220, 38, 38}
+
+\setlength{\emergencystretch}{3em}
+
+\fancyhf{}
+\fancyhead[L]{\footnotesize\textcolor{grisTexto}{\textbf{VENTO} --- Contrato de Desarrollo de Software y Adendas}}
+\fancyhead[C]{\footnotesize\textcolor{grisTexto}{FINESI --- UNA Puno}}
+\fancyhead[R]{\footnotesize\textcolor{grisTexto}{EST315 $\cdot$ Gestión de Adquisiciones (PMBOK 12.2 / 4.7)}}
+\fancyfoot[L]{\footnotesize\textcolor{grisTexto}{Comercial Qori Import S.A.C. $\cdot$ El Capibarismo}}
+\fancyfoot[C]{\footnotesize\textbf{\textcolor{azulUNA}{\thepage}}}
+\fancyfoot[R]{\footnotesize\textcolor{grisTexto}{Vigencia: 04/09/2026 -- 08/01/2027}}
+
+\begin{document}
+
+% ==============================================================================
+% PORTADA CONTRACTUAL
+% ==============================================================================
+\begin{titlepage}
+    \thispagestyle{empty}
+    \begin{center}
+        \vspace*{0.2cm}
+        {\LARGE\bfseries\textcolor{azulUNA}{UNIVERSIDAD NACIONAL DEL ALTIPLANO}}\\[0.2cm]
+        {\large\bfseries\textcolor{grisTexto}{FACULTAD DE INGENIERÍA ESTADÍSTICA E INFORMÁTICA}}\\[0.15cm]
+        {\normalsize\itshape\textcolor{grisTexto}{Escuela Profesional de Ingeniería Estadística e Informática}}\\[0.45cm]
+
+        \textcolor{azulClaro}{\rule{0.88\linewidth}{1.5pt}}\\[0.35cm]
+
+        {\normalsize\bfseries\textcolor{azulClaro}{CURSO: GESTIÓN DE PROYECTOS TICS (EST315) --- ENTREGABLE CONTRACTUAL}}\\[0.3cm]
+
+        {\LARGE\bfseries\textcolor{azulUNA}{CONTRATO DE LOCACIÓN DE SERVICIOS DE\\ INGENIERÍA Y DESARROLLO DE SOFTWARE A MEDIDA}}\\[0.2cm]
+        {\large\bfseries\textcolor{grisTexto}{Contrato N.º 001-2026-QORI/CAPIBARISMO y Adendas de Control de Cambios}}\\[0.4cm]
+
+        \fcolorbox{azulUNA}{grisFondo}{%
+            \parbox{0.92\linewidth}{%
+                \centering\vspace{0.22cm}
+                {\Large\bfseries\textcolor{azulUNA}{PROYECTO: SISTEMA INTELIGENTE VENTO v1.0.0}}\\[0.12cm]
+                {\normalsize\textbf{Plataforma Web Desacoplada (FastAPI + React 19 + MySQL 8.0) para Control de Inventarios, Kardex Inmutable por Triggers, Importaciones Landed Cost, Ventas POS y Predicción ARIMA}}\\[0.15cm]
+                {\small\textcolor{grisTexto}{\textbf{EL CLIENTE:} Comercial Qori Import S.A.C. (RUC: 20608491023)}}\\
+                {\small\textcolor{grisTexto}{\textbf{EL PROVEEDOR:} Consorcio de Ingeniería ``El Capibarismo'' (FINESI -- UNA Puno)}}\\[0.1cm]
+                {\footnotesize\textbf{\textcolor{azulClaro}{Monto Contractual Techo: S/ 40,000.00 PEN $\cdot$ Plazo: 18 Semanas (04/09/2026 -- 08/01/2027)}}}
+                \vspace{0.22cm}
+            }%
+        }
+
+        \vfill
+
+        {\large\bfseries\textcolor{azulUNA}{PARTES SUSCRIBIENTES Y REPRESENTACIÓN LEGAL}}\\[0.2cm]
+
+        \renewcommand{\arraystretch}{1.3}
+        \footnotesize
+        \begin{tabular}{|>{\bfseries\color{azulUNA}}p{4.3cm}|p{5.2cm}|p{4.7cm}|}
+            \hline
+            \rowcolor{azulUNA}
+            \textcolor{white}{\textbf{Parte Contractual}} & \textcolor{white}{\textbf{Representante / Integrante}} & \textcolor{white}{\textbf{Cargo y Atribución Contractual}} \\ \hline
+            EL CLIENTE (Sponsor) & Carlos Mendoza Rojas & Gerente General --- Comercial Qori Import S.A.C. \\ \hline
+            EL CLIENTE (Administración) & Rosa Vargas Cruz & Administradora y Enlace Operativo de Pagos \\ \hline
+            EL PROVEEDOR (Líder) & Roy Anthony Quispe Alave & Project Manager (PM) y Representante Legal \\ \hline
+            EL PROVEEDOR (Ingeniería) & Paul Edward Mamani Vilca & Especialista Técnico (Arquitectura, BD y ARIMA) \\ \hline
+            EL PROVEEDOR (Calidad) & Jhon Kenedy Chambi Chambi & Gestor de Comunicaciones, Riesgos y QA \\ \hline
+        \end{tabular}
+        \normalsize
+
+        \vfill
+
+        \renewcommand{\arraystretch}{1.2}
+        \small
+        \begin{tabular}{>{\bfseries\color{azulUNA}}r p{9.5cm}}
+            Docente Supervisor: & Ing. Renzo Apaza Cutipa \\
+            Fecha de Suscripción Inicial: & Viernes 04 de septiembre de 2026 (Kick-off del Proyecto) \\
+            Estado al 13/11/2026: & Vigente --- En Ejecución (Semana 11 / Puerta H4 aprobada) \\
+        \end{tabular}
+
+        \vspace{0.35cm}
+        \textcolor{azulClaro}{\rule{0.75\linewidth}{0.8pt}}\\[0.12cm]
+        {\normalsize\bfseries\textcolor{azulUNA}{Puno / Lima, Perú --- 2026}}
+    \end{center}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ==============================================================================
+% SECCIÓN 1: COMPARECENCIA Y CLÁUSULAS GENERALES
+% ==============================================================================
+\section{Comparecencia de las Partes y Objeto del Contrato}
+
+Conste por el presente documento el \textbf{Contrato de Locación de Servicios Profesionales de Desarrollo e Implementación de Software a Medida (Contrato N.º 001-2026-QORI/CAPIBARISMO)}, que celebran al amparo de los artículos 1764.º al 1770.º del Código Civil Peruano y el Decreto Legislativo N.º 822 (Ley sobre el Derecho de Autor):
+
+\begin{itemize}
+    \item \textbf{DE UNA PARTE (``EL CLIENTE''):} La empresa \textbf{COMERCIAL QORI IMPORT S.A.C.}, identificada con RUC N.º 20608491023, con domicilio fiscal y almacén central en la Av. Argentina N.º 2450, Callao, y local comercial en el Cercado de Lima, debidamente representada por su Gerente General y Patrocinador del Proyecto (\textit{Sponsor}), el Sr. \textbf{Carlos Mendoza Rojas}, identificado con DNI N.º 41852963.
+    \item \textbf{DE LA OTRA PARTE (``EL PROVEEDOR''):} El equipo consultor de ingeniería de software \textbf{``EL CAPIBARISMO''}, adscrito a la Escuela Profesional de Ingeniería Estadística e Informática (FINESI) de la Universidad Nacional del Altiplano de Puno, representado por su Project Manager (\textit{PM}), \textbf{Roy Anthony Quispe Alave} (DNI N.º 73829104), e integrado por \textbf{Paul Edward Mamani Vilca} (DNI N.º 71928473, Especialista Técnico) y \textbf{Jhon Kenedy Chambi Chambi} (DNI N.º 74829102, Gestor de Calidad, Riesgos y Comunicaciones), habiendo participado en la etapa inicial (Semanas 1 a 8) el analista \textbf{Freddy Pancca Parillo} (DNI N.º 72849103).
+\end{itemize}
+
+\subsection{Cláusula Primera: Antecedentes y Justificación de Negocio}
+\textbf{EL CLIENTE} se dedica a la importación y comercialización mayorista y minorista de repuestos y accesorios automotrices (450 SKUs activos), operando un almacén central en el Callao y una tienda comercial en Lima. Debido a las pérdidas operativas por descuadres de inventario en hojas de cálculo, quiebres de stock en productos de alta rotación y ausencia de prorrateo automatizado de gastos de importación (\textit{Landed Cost}), \textbf{EL CLIENTE} requiere contratar el diseño, construcción, pruebas, despliegue y transferencia tecnológica de una solución web integral denominada \textbf{VENTO}.
+
+\subsection{Cláusula Segunda: Objeto y Alcance Técnico del Servicio}
+Por el presente contrato, \textbf{EL PROVEEDOR} se obliga a desarrollar y entregar funcionando en producción el sistema \textbf{VENTO (Release v1.0.0)}, estructurado en \textbf{7 paquetes de trabajo y 23 componentes de la EDT/WBS}, bajo la siguiente arquitectura verificada:
+\begin{enumerate}
+    \item \textbf{Capa de Base de Datos Relacional (MySQL 8.0.46 InnoDB):} Esquema normalizado en Tercera Forma Normal (3FN) con \textbf{9 Triggers activos}, liderados por \texttt{trg\_movinv\_before\_insert} (que aplica bloqueo pesimista \texttt{FOR UPDATE} e impide saldos negativos mediante \texttt{SIGNAL SQLSTATE '45000'}), 7 Triggers de auditoría automática y Procedimientos Almacenados transaccionales (\texttt{sp\_registrar\_compra}, \texttt{sp\_calcular\_costo\_aterrizado}).
+    \item \textbf{Capa de Backend y Ciencia de Datos (FastAPI 0.141.1 + Python 3.14.7):} API RESTful con \textbf{14 routers y 46 endpoints operativos}, autenticación criptográfica \texttt{BCrypt} + \texttt{PyJWT}, integración en vivo con APIs de SUNAT/RENIEC (RUC, DNI y tipo de cambio), generación de tickets térmicos PDF (formato A6 con \texttt{ReportLab}), exportación de reportes en \texttt{OpenPyXL} y motor estadístico predictivo $\text{ARIMA}(1,1,1)$ en \texttt{Statsmodels} con cálculo estocástico de Stock de Seguridad ($SS = Z\sqrt{L}\sigma_d$) y Punto de Reorden ($ROP = \bar{d}L + SS$).
+    \item \textbf{Capa de Frontend SPA (React 19.2.8 + TypeScript 5.9.3 + Vite 8.3.0):} Interfaz de usuario reactiva estilizada con \texttt{TailwindCSS v4}, estado global en \texttt{Zustand}, caché asíncrono en \texttt{TanStack Query}, gráficas en \texttt{Recharts} y \textbf{16 pantallas físicas} protegidas por guardas de control de acceso basado en 5 roles (\texttt{ADMINISTRADOR}, \texttt{GERENCIA}, \texttt{COMPRAS}, \texttt{ALMACEN} y \texttt{VENTAS}).
+    \item \textbf{Despliegue y Transferencia:} Orquestación mediante \texttt{Docker Compose}, manuales de usuario por rol y capacitación presencial certificada para \textbf{11 trabajadores operativos}.
+\end{enumerate}
+
+\begin{alertaTecnica}[Cláusula de Exclusión Expresa de Fase 1 (Límites de Alcance)]
+Queda expresamente establecido que el alcance de la Fase 1 comprende la consulta en línea de RUC/DNI/Tipo de Cambio y la emisión de comprobantes internos en PDF y exportación a Excel. La integración directa con un Operador de Servicios Electrónicos (OSE/PSE) para el envío de archivos XML UBL 2.1 con firma digital y recepción de CDR ante SUNAT se excluye de este contrato y se reserva para una \textbf{Fase 2 (\texttt{REQ-10})} bajo presupuesto independiente.
+\end{alertaTecnica}
+
+\newpage
+
+% ==============================================================================
+% SECCIÓN 2: PLAZO, MONTO CONTRACTUAL Y CRONOGRAMA DE DESEMBOLSOS
+% ==============================================================================
+\section{Plazo de Ejecución, Contraprestación y Cronograma de Pagos}
+
+\subsection{Cláusula Tercera: Vigencia y Calendario de Puertas de Control (Gates H1--H6)}
+El contrato tiene una duración total de \textbf{18 semanas calendario (90 días hábiles)}, iniciando el \textbf{viernes 04 de septiembre de 2026} y concluyendo con la entrega final y cierre formal el \textbf{viernes 08 de enero de 2027}, articulado mediante sesiones de revisión y control los días lunes, martes y viernes.
+
+\subsection{Cláusula Cuarta: Monto Contractual y Régimen de la Reserva de Contingencia}
+El presupuesto total máximo autorizado por \textbf{EL CLIENTE} asciende a \textbf{S/ 40,000.00 PEN (Cuarenta mil con 00/100 Soles)}, incluido el Impuesto General a las Ventas (IGV 18\,\%), desagregado en dos partidas contables:
+\begin{enumerate}
+    \item \textbf{Valor Contractual Base de los Entregables (BAC Neto):} \textbf{S/ 36,536.80 PEN} ($91.34\,\%$), pagaderos contra la aprobación de las Puertas de Fase $H1$ a $H6$.
+    \item \textbf{Bolsa de Contingencia Contractual Controlada:} \textbf{S/ 3,463.20 PEN} ($8.66\,\%$), retenida en cuenta de garantía y liberada exclusivamente ante Solicitudes de Cambio aprobadas (\texttt{SC-xx}) o riesgos técnicos materializados. El Project Manager cuenta con autoridad delegada para autorizar disposiciones de hasta \textbf{S/ 1,000.00 PEN} por evento sin requerir adenda modificatoria del techo total.
+\end{enumerate}
+
+% --- GRÁFICO TIKZ: CRONOGRAMA DE HITOS DE PAGO Y DESEMBOLSOS ---
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=0.45cm,
+    milestone/.style={rectangle, rounded corners=3pt, draw=azulUNA, fill=white, thick, text width=2.45cm, align=center, minimum height=1.85cm, font=\sffamily\tiny},
+    paid/.style={rectangle, rounded corners=3pt, draw=verdeExito!85!black, fill=verdeExito!10, thick, text width=2.45cm, align=center, minimum height=1.85cm, font=\sffamily\tiny},
+    current/.style={rectangle, rounded corners=3pt, draw=azulClaro, fill=azulClaro!12, very thick, text width=2.45cm, align=center, minimum height=1.85cm, font=\sffamily\tiny},
+    arrow/.style={-{Stealth[scale=1.1]}, thick, azulUNA}
+]
+    \node[paid] (p1) at (0,0) {
+        \textbf{\color{azulUNA}ARMADA 1 (20\%)}\\
+        \textbf{Gate H1 -- 18/09/26}\\[2pt]
+        Charter + 13 REQ\\
+        \textbf{\color{verdeExito!80!black}S/ 7,307.36}\\
+        \textit{(Pagado)}
+    };
+    \node[paid, right=of p1] (p2) {
+        \textbf{\color{azulUNA}ARMADA 2 (20\%)}\\
+        \textbf{Gate H2 -- 02/10/26}\\[2pt]
+        SAD + Prototipos\\
+        \textbf{\color{verdeExito!80!black}S/ 7,307.36}\\
+        \textit{(Pagado)}
+    };
+    \node[paid, right=of p2] (p3) {
+        \textbf{\color{azulUNA}ARMADA 3 (25\%)}\\
+        \textbf{Gate H3 -- 23/10/26}\\[2pt]
+        API + BD + SC-01\\
+        \textbf{\color{verdeExito!80!black}S/ 9,134.20}\\
+        \textit{(+ S/ 1,130 Conting.)}
+    };
+    \node[current, right=of p3] (p4) {
+        \textbf{\color{azulClaro}ARMADA 4 (15\%)}\\
+        \textbf{Gate H4 -- 13/11/26}\\[2pt]
+        16 Vistas React 19\\
+        \textbf{\color{azulUNA}S/ 5,480.52}\\
+        \textit{(En Liquidación Hoy)}
+    };
+    \node[milestone, right=of p4] (p5) {
+        \textbf{\color{azulUNA}ARMADA 5 (20\%)}\\
+        \textbf{Gate H6 -- 08/01/27}\\[2pt]
+        QA + Docker + Cierre\\
+        \textbf{\color{grisTexto}S/ 7,307.36}\\
+        \textit{(Contra Aceptación)}
+    };
+
+    \draw[arrow] (p1) -- (p2);
+    \draw[arrow] (p2) -- (p3);
+    \draw[arrow] (p3) -- (p4);
+    \draw[arrow] (p4) -- (p5);
+\end{tikzpicture}
+\caption{Flujo de Desembolsos Contractuales vinculados a las Puertas de Fase (Gates H1 a H6)}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{|c|p{3.1cm}|c|X|r|c|}
+\hline
+\rowcolor{azulUNA}
+\textbf{\color{white}Pago} & \textbf{\color{white}Hito / Puerta PMBOK} & \textbf{\color{white}Fecha} & \textbf{\color{white}Entregables Auditables Exigidos para el Desembolso} & \textbf{\color{white}Monto (S/)} & \textbf{\color{white}Estado al 13/11} \\ \hline
+\textbf{1.º} & \textbf{Puerta H1 (20\,\% BAC)} & 18/09/2026 & Acta de Constitución firmada, Matriz de 13 Requisitos validada por los 5 roles y Plan de Dirección v1.0. & 7,307.36 & \textcolor{verdeExito}{\textbf{Facturado / Pagado}} \\ \hline
+\textbf{2.º} & \textbf{Puerta H2 (20\,\% BAC)} & 02/10/2026 & Documento de Arquitectura (SAD), 8 prototipos UX/UI validados y contrato Swagger v0.1 publicado. & 7,307.36 & \textcolor{verdeExito}{\textbf{Facturado / Pagado}} \\ \hline
+\textbf{3.º} & \textbf{Puerta H3 (25\,\% BAC)} & 23/10/2026 & Backend FastAPI (46 rutas), 9 Triggers MySQL activos y autenticación JWT/BCrypt. & 9,134.20 & \textcolor{verdeExito}{\textbf{Facturado / Pagado}} \\ \hline
+\rowcolor{ambarAlerta!12}
+\textbf{Adic.} & \textbf{Liberación Contingencia} & 23/10/2026 & \textbf{Adenda N.º 01:} S/ 480.00 por Solicitud \texttt{SC-01} (\textit{Landed Cost}) + S/ 650.00 por mitigación e integración \texttt{R2}. & 1,130.00 & \textcolor{verdeExito}{\textbf{Liquidado con Reserva}} \\ \hline
+\rowcolor{azulClaro!12}
+\textbf{4.º} & \textbf{Puerta H4 (15\,\% BAC)} & \textbf{13/11/2026} & Frontend React 19 (16 pantallas compiladas con 0 errores TS), motor $\text{ARIMA}(1,1,1)$ y auditoría de código. & \textbf{5,480.52} & \textcolor{azulClaro}{\textbf{Aprobado Hoy (Sem. 11)}} \\ \hline
+\textbf{5.º} & \textbf{Puerta H5--H6 (20\,\% BAC)} & 08/01/2027 & Remediación P0/P1 (\texttt{.env} y dump de SPs), pruebas QA finales, despliegue Docker, 11 usuarios capacitados y Cierre. & 7,307.36 & \textit{Programado (Sem. 18)} \\ \hline
+\rowcolor{verdeExito!12}
+\multicolumn{4}{|l|}{\textbf{\color{azulUNA}TOTAL EJECUTADO + PROGRAMADO (Ahorro de Contingencia a favor del Cliente: S/ 2,333.20)}} & \textbf{37,666.80} & \textbf{Techo: S/ 40,000.00} \\ \hline
+\end{tabularx}
+\caption{Cuadro de Liquidación Financiera del Contrato y Uso de la Reserva de Contingencia}
+\end{table}
+
+\newpage
+
+% ==============================================================================
+% SECCIÓN 3: PROPIEDAD INTELECTUAL, CONFIDENCIALIDAD, GARANTÍA Y SLA
+% ==============================================================================
+\section{Propiedad Intelectual, Seguridad, Garantía y Acuerdos de Nivel de Servicio (SLA)}
+
+\subsection{Cláusula Quinta: Cesión de Derechos Patrimoniales y Propiedad Intelectual}
+Conforme al artículo 16.º del Decreto Legislativo N.º 822, una vez cancelada la quinta y última armada en la Puerta $H6$ (08/01/2027), \textbf{EL PROVEEDOR} transfiere en forma total y exclusiva a favor de \textbf{EL CLIENTE} los derechos patrimoniales sobre el código fuente específico de \textbf{VENTO} (\texttt{vento-backend/}, \texttt{vento-frontend/} y scripts \texttt{BD vento/}), manuales y documentación técnica, conservando los integrantes de \textbf{El Capibarismo} el derecho moral de autoría académica y la facultad de utilizar librerías de código abierto (MIT/Apache/BSD) empleadas en la solución.
+
+\subsection{Cláusula Sexta: Confidencialidad, Protección de Datos y Remediación de Seguridad (RNF-04)}
+\textbf{EL PROVEEDOR} se obliga a guardar reserva absoluta sobre el catálogo de 450 SKUs, costos FOB de proveedores extranjeros, márgenes comerciales y datos personales (Ley N.º 29733). Como resultado de la auditoría técnica del \textbf{13/11/2026}, constituye condición obligatoria e inexcusable antes de la Puerta $H5$ (11/12/2026) que \textbf{EL PROVEEDOR} ejecute el saneamiento P0:
+\begin{itemize}
+    \item Eliminar las credenciales de base de datos de respaldo en \texttt{database.py} y la llave estática en \texttt{auth.py}, trasladándolas íntegramente a variables de entorno (\texttt{.env}) fuera del control de versiones.
+    \item Suprimir el fallback \texttt{user?.id\_usuario || 1} en \texttt{Importaciones.tsx} para garantizar trazabilidad forense estricta en los 7 Triggers de auditoría.
+    \item Entregar el volcado completo \texttt{vento\_schema\_completo.sql} incluyendo \texttt{--routines} y \texttt{--triggers}.
+\end{itemize}
+
+\subsection{Cláusula Séptima: Garantía Post-Implementación y Acuerdos de Nivel de Servicio (SLA)}
+Concluido el despliegue el 08/01/2027, se activa una garantía técnica de \textbf{seis (6) meses} hasta la primera auditoría de beneficios (julio de 2027), regida por los siguientes indicadores SLA:
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{|c|p{3.4cm}|X|c|c|}
+\hline
+\rowcolor{azulUNA}
+\textbf{\color{white}Nivel} & \textbf{\color{white}Categoría de Incidente}} & \textbf{\color{white}Definición Técnica en el Ecosistema VENTO} & \textbf{\color{white}Tiempo Respuesta} & \textbf{\color{white}Tiempo Solución} \\ \hline
+\rowcolor{rojoCritico!10}
+\textbf{SLA-1} & \textbf{Crítico / Bloqueante} & Caída de contenedores Docker, bloqueo del Trigger \texttt{trg\_movinv\_before\_insert} o imposibilidad de emitir ventas en POS (\texttt{NuevaVenta.tsx}). & $\le 1\text{ hora}$ & $\le 4\text{ horas}$ \\ \hline
+\rowcolor{ambarAlerta!12}
+\textbf{SLA-2} & \textbf{Severidad Alta} & Error en el prorrateo de importaciones (\textit{Landed Cost}), fallo en cierre de turno (\texttt{Caja.tsx}) o desincronización de stock multialmacén. & $\le 3\text{ horas}$ & $\le 12\text{ horas}$ \\ \hline
+\textbf{SLA-3} & \textbf{Severidad Media} & Intermitencia en la API externa de consulta RUC/DNI/Tipo de cambio o conmutación del modelo ARIMA a media móvil en productos nuevos. & $\le 8\text{ horas}$ & $\le 24\text{ horas}$ \\ \hline
+\textbf{SLA-4} & \textbf{Consulta / Evolutivo Menor} & Ajustes cosméticos en reportes PDF/Excel (\texttt{Reportes.tsx}) o reentrenamiento de usuarios operativos nuevos. & $\le 24\text{ horas}$ & $\le 72\text{ horas}$ \\ \hline
+\end{tabularx}
+\caption{Matriz de Acuerdos de Nivel de Servicio (SLA) para la Transición a Operaciones}
+\end{table}
+
+% ==============================================================================
+% SECCIÓN 4: ADENDAS CONTRACTUALES Y FIRMAS
+% ==============================================================================
+\section{Registro de Adendas Contractuales y Suscripción Legal}
+
+\begin{tcolorbox}[enhanced, colback=white, colframe=azulUNA, arc=3pt, boxrule=0.9pt, title=\textbf{\footnotesize\sffamily RESUMEN DE ADENDAS INTEGRADAS AL CONTRATO (CONTROL DE CAMBIOS PMBOK 4.6)}]
+\scriptsize
+\begin{itemize}[leftmargin=*, nosep]
+    \item \textbf{ADENDA N.º 01 (Aprobada el 09/10/2026 --- Solicitud \texttt{SC-01} y Mitigación \texttt{R9}):} (1) Se incorpora al alcance del módulo de compras/importaciones el desglose y prorrateo de flete marítimo, seguro, Ad-Valorem y gastos aduaneros en el Costo Promedio Ponderado, autorizándose el desembolso de \textbf{S/ 480.00 PEN} de la reserva de contingencia; y (2) Con fecha \textbf{23/10/2026} (\texttt{ACTA-REN-01/02}), se formaliza el retiro voluntario de Freddy Pancca Parillo y la asunción integral del rol de Alcance y WBS por parte del PM \textbf{Roy Anthony Quispe Alave}, sin costo adicional ni alteración del plazo.
+    \item \textbf{ADENDA N.º 02 (Aprobada el 02/11/2026 --- Solicitud \texttt{SC-02} Diferida a Fase 2):} Se deja constancia de que la solicitud del área de Ventas para emitir comprobantes electrónicos SUNAT vía OSE/PSE (valuada en \textbf{S/ 4,800.00 PEN} y $+10$ días hábiles) se difiere formalmente a la \textbf{Fase 2 (\texttt{REQ-10})}, congelándose el alcance de la Fase 1 a partir de la Puerta $H4$ (13/11/2026).
+\end{itemize}
+\end{tcolorbox}
+
+\vspace{0.6cm}
+\noindent
+\begin{minipage}[t]{0.46\textwidth}
+    \centering
+    \rule{0.88\textwidth}{0.6pt}\\
+    \textbf{Carlos Mendoza Rojas}\\
+    \footnotesize Gerente General / Sponsor (EL CLIENTE)\\
+    \textit{\scriptsize Comercial Qori Import S.A.C. --- RUC 20608491023}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.46\textwidth}
+    \centering
+    \rule{0.88\textwidth}{0.6pt}\\
+    \textbf{Roy Anthony Quispe Alave}\\
+    \footnotesize Project Manager y Representante (EL PROVEEDOR)\\
+    \textit{\scriptsize Consorcio El Capibarismo --- FINESI UNA Puno}
+\end{minipage}
+
+\vspace{0.8cm}
+\noindent
+\begin{minipage}[t]{0.46\textwidth}
+    \centering
+    \rule{0.88\textwidth}{0.6pt}\\
+    \textbf{Paul Edward Mamani Vilca}\\
+    \footnotesize Especialista Técnico y Arquitecto de Software\\
+    \textit{\scriptsize Consorcio El Capibarismo --- FINESI UNA Puno}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.46\textwidth}
+    \centering
+    \rule{0.88\textwidth}{0.6pt}\\
+    \textbf{Jhon Kenedy Chambi Chambi}\\
+    \footnotesize Gestor de Calidad (QA), Riesgos y Comunicaciones\\
+    \textit{\scriptsize Consorcio El Capibarismo --- FINESI UNA Puno}
+\end{minipage}
+
+\end{document}

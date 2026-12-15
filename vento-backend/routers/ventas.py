@@ -107,32 +107,78 @@ def descargar_ticket_venta_pdf(id_venta: int, current=Depends(get_current_user),
     """)
     items = db.execute(detalle_query, {"vid": id_venta}).mappings().all()
 
+    empresa = "VENTO LOGÍSTICA & POS"
+    try:
+        emp_db = db.execute(text("SELECT valor FROM configuracion WHERE clave = 'nombre_empresa' LIMIT 1")).scalar()
+        if emp_db:
+            empresa = str(emp_db).strip()
+    except Exception:
+        pass
+
     stream = BytesIO()
     doc = SimpleDocTemplate(
-        stream, 
+        stream,
         pagesize=A6,
-        leftMargin=15, 
-        rightMargin=15, 
-        topMargin=15, 
-        bottomMargin=15
+        leftMargin=14,
+        rightMargin=14,
+        topMargin=14,
+        bottomMargin=14,
+        title=f"Comprobante {venta['numero_venta']}",
     )
     elements = []
     styles = getSampleStyleSheet()
 
-    title_style = ParagraphStyle('TitleStyle', parent=styles['Normal'], fontName='Helvetica-Bold', fontSize=13, alignment=1, spaceAfter=2)
-    center_style = ParagraphStyle('CenterStyle', parent=styles['Normal'], fontName='Helvetica', fontSize=8, alignment=1)
-    bold_style = ParagraphStyle('BoldStyle', parent=styles['Normal'], fontName='Helvetica-Bold', fontSize=8)
-    normal_style = ParagraphStyle('NormalStyle', parent=styles['Normal'], fontName='Helvetica', fontSize=8)
+    navy = colors.HexColor("#0F172A")
+    blue_dark = colors.HexColor("#1E3A8A")
+    slate_soft = colors.HexColor("#F8FAFC")
+    slate_line = colors.HexColor("#CBD5E1")
 
-    elements.append(Paragraph("<b>VENTO LOGÍSTICA & POS</b>", title_style))
-    elements.append(Paragraph("RUC: 20608974512 • Puno, Perú", center_style))
-    elements.append(Paragraph("ventas@vento.pe", center_style))
+    title_style = ParagraphStyle('TitleStyle', parent=styles['Normal'], fontName='Helvetica-Bold', fontSize=12, alignment=1, textColor=colors.white, leading=14)
+    sub_hdr = ParagraphStyle('SubHdr', parent=styles['Normal'], fontName='Helvetica', fontSize=7.5, alignment=1, textColor=colors.HexColor("#CBD5E1"), leading=10)
+    center_style = ParagraphStyle('CenterStyle', parent=styles['Normal'], fontName='Helvetica', fontSize=7.8, alignment=1, textColor=colors.HexColor("#475569"))
+    bold_style = ParagraphStyle('BoldStyle', parent=styles['Normal'], fontName='Helvetica-Bold', fontSize=7.8, textColor=navy)
+    normal_style = ParagraphStyle('NormalStyle', parent=styles['Normal'], fontName='Helvetica', fontSize=7.8, textColor=navy)
+
+    hdr_box = Table(
+        [
+            [Paragraph(f"<b>{escape(empresa.upper())}</b>", title_style)],
+            [Paragraph("COMPROBANTE DE VENTA · SISTEMA ERP VENTO", sub_hdr)],
+        ],
+        colWidths=[269],
+    )
+    hdr_box.setStyle(TableStyle([
+        ('BACKGROUND', (0, 0), (-1, -1), navy),
+        ('LINEBELOW', (0, -1), (-1, -1), 2.5, colors.HexColor("#0284C7")),
+        ('TOPPADDING', (0, 0), (-1, 0), 7),
+        ('BOTTOMPADDING', (0, 0), (-1, 0), 2),
+        ('TOPPADDING', (0, 1), (-1, 1), 0),
+        ('BOTTOMPADDING', (0, 1), (-1, 1), 6),
+    ]))
+    elements.append(hdr_box)
     elements.append(Spacer(1, 6))
 
-    elements.append(Paragraph(f"<b>COMPROBANTE: {escape(venta['numero_venta'])}</b>", ParagraphStyle('Comp', parent=styles['Normal'], fontName='Helvetica-Bold', fontSize=9, alignment=1)))
-    if venta['estado'] == 'ANULADA':
-        elements.append(Paragraph('<b>VENTA ANULADA</b>', center_style))
-    elements.append(Spacer(1, 4))
+    estado_txt = "ANULADA" if venta['estado'] == 'ANULADA' else "EMITIDA"
+    estado_bg = colors.HexColor("#FEF2F2") if venta['estado'] == 'ANULADA' else colors.HexColor("#ECFDF5")
+    estado_fg = colors.HexColor("#B91C1C") if venta['estado'] == 'ANULADA' else colors.HexColor("#047857")
+    comp_bar = Table(
+        [[
+            Paragraph(f"<b>N.° {escape(venta['numero_venta'])}</b>", ParagraphStyle('CompL', parent=styles['Normal'], fontName='Courier-Bold', fontSize=9, textColor=blue_dark)),
+            Paragraph(f"<b>{estado_txt}</b>", ParagraphStyle('CompR', parent=styles['Normal'], fontName='Helvetica-Bold', fontSize=7.8, alignment=1, textColor=estado_fg)),
+        ]],
+        colWidths=[205, 64],
+    )
+    comp_bar.setStyle(TableStyle([
+        ('BACKGROUND', (0, 0), (0, 0), slate_soft),
+        ('BACKGROUND', (1, 0), (1, 0), estado_bg),
+        ('BOX', (0, 0), (-1, -1), 0.5, slate_line),
+        ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
+        ('TOPPADDING', (0, 0), (-1, -1), 4),
+        ('BOTTOMPADDING', (0, 0), (-1, -1), 4),
+        ('LEFTPADDING', (0, 0), (-1, -1), 6),
+        ('RIGHTPADDING', (0, 0), (-1, -1), 6),
+    ]))
+    elements.append(comp_bar)
+    elements.append(Spacer(1, 5))
 
     fecha = datetime.fromisoformat(venta['fecha']) if isinstance(venta['fecha'], str) else venta['fecha']
     fecha_str = fecha.strftime("%d/%m/%Y %H:%M") if fecha else ""
@@ -143,11 +189,13 @@ def descargar_ticket_venta_pdf(id_venta: int, current=Depends(get_current_user),
         [Paragraph(f"<b>Cliente ({venta['cliente_tipo_doc'] or 'DOC'}):</b>", bold_style), Paragraph(escape(f"{venta['cliente_doc'] or ''} - {venta['cliente_nombre'] or 'Cliente General'}"), normal_style)],
         [Paragraph("<b>Método Pago:</b>", bold_style), Paragraph(venta['metodo_pago'], normal_style)]
     ]
-    t_info = Table(info_data, colWidths=[70, 185])
+    t_info = Table(info_data, colWidths=[72, 197])
     t_info.setStyle(TableStyle([
-        ('VALIGN', (0,0), (-1,-1), 'TOP'),
-        ('BOTTOMPADDING', (0,0), (-1,-1), 1),
-        ('TOPPADDING', (0,0), (-1,-1), 1)
+        ('VALIGN', (0, 0), (-1, -1), 'TOP'),
+        ('BOTTOMPADDING', (0, 0), (-1, -1), 1.5),
+        ('TOPPADDING', (0, 0), (-1, -1), 1.5),
+        ('LEFTPADDING', (0, 0), (-1, -1), 2),
+        ('RIGHTPADDING', (0, 0), (-1, -1), 2),
     ]))
     elements.append(t_info)
     elements.append(Spacer(1, 6))
@@ -157,21 +205,24 @@ def descargar_ticket_venta_pdf(id_venta: int, current=Depends(get_current_user),
         cant_str = f"{int(item['cantidad']) if float(item['cantidad']).is_integer() else item['cantidad']}"
         items_data.append([
             cant_str,
-            Paragraph(f"<b>{escape(item['producto'])}</b>", normal_style),
+            Paragraph(f"<b>{escape(item['producto'])}</b><br/><font size='6.5' color='#64748B'>{escape(item['sku'] or '')}</font>", normal_style),
             f"S/ {float(item['precio_unitario']):.2f}",
             f"S/ {float(item['subtotal_item']):.2f}"
         ])
 
-    t_items = Table(items_data, colWidths=[25, 130, 45, 55])
+    t_items = Table(items_data, colWidths=[28, 137, 49, 55], repeatRows=1)
     t_items.setStyle(TableStyle([
-        ('FONTNAME', (0,0), (-1,0), 'Helvetica-Bold'),
-        ('FONTSIZE', (0,0), (-1,-1), 8),
-        ('BOTTOMPADDING', (0,0), (-1,-1), 3),
-        ('TOPPADDING', (0,0), (-1,-1), 3),
-        ('LINEBELOW', (0,0), (-1,0), 1, colors.black),
-        ('LINEBELOW', (0,-1), (-1,-1), 1, colors.black),
-        ('ALIGN', (0,0), (0,-1), 'CENTER'),
-        ('ALIGN', (2,0), (-1,-1), 'RIGHT'),
+        ('BACKGROUND', (0, 0), (-1, 0), blue_dark),
+        ('TEXTCOLOR', (0, 0), (-1, 0), colors.white),
+        ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),
+        ('FONTSIZE', (0, 0), (-1, -1), 7.6),
+        ('BOTTOMPADDING', (0, 0), (-1, -1), 3.5),
+        ('TOPPADDING', (0, 0), (-1, -1), 3.5),
+        ('LINEBELOW', (0, 1), (-1, -1), 0.4, colors.HexColor("#E2E8F0")),
+        ('BOX', (0, 0), (-1, -1), 0.5, slate_line),
+        ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
+        ('ALIGN', (0, 0), (0, -1), 'CENTER'),
+        ('ALIGN', (2, 0), (-1, -1), 'RIGHT'),
     ]))
     elements.append(t_items)
     elements.append(Spacer(1, 5))
@@ -182,23 +233,29 @@ def descargar_ticket_venta_pdf(id_venta: int, current=Depends(get_current_user),
         ["Impuesto:", f"S/ {float(venta['impuesto']):.2f}"],
         ["TOTAL A PAGAR:", f"S/ {float(venta['total']):.2f}"]
     ]
-    t_totales = Table(totales_data, colWidths=[175, 80])
+    t_totales = Table(totales_data, colWidths=[185, 84])
     t_totales.setStyle(TableStyle([
-        ('FONTNAME', (0,-1), (-1,-1), 'Helvetica-Bold'),
-        ('FONTSIZE', (0,-1), (-1,-1), 9),
-        ('ALIGN', (0,0), (-1,-1), 'RIGHT'),
-        ('BOTTOMPADDING', (0,0), (-1,-1), 1.5),
-        ('TOPPADDING', (0,0), (-1,-1), 1.5),
+        ('FONTSIZE', (0, 0), (-1, -2), 7.8),
+        ('FONTNAME', (0, -1), (-1, -1), 'Helvetica-Bold'),
+        ('FONTSIZE', (0, -1), (-1, -1), 9.5),
+        ('BACKGROUND', (0, -1), (-1, -1), slate_soft),
+        ('TEXTCOLOR', (0, -1), (-1, -1), navy),
+        ('LINEABOVE', (0, -1), (-1, -1), 1.0, blue_dark),
+        ('ALIGN', (0, 0), (-1, -1), 'RIGHT'),
+        ('BOTTOMPADDING', (0, 0), (-1, -1), 2.5),
+        ('TOPPADDING', (0, 0), (-1, -1), 2.5),
+        ('RIGHTPADDING', (0, 0), (-1, -1), 4),
     ]))
     elements.append(t_totales)
     if venta['monto_recibido'] is not None:
-        elements.append(Paragraph(f"Efectivo recibido: S/ {float(venta['monto_recibido']):.2f} · Vuelto: S/ {float(venta['vuelto'] or 0):.2f}", normal_style))
+        elements.append(Spacer(1, 3))
+        elements.append(Paragraph(f"Efectivo recibido: <b>S/ {float(venta['monto_recibido']):.2f}</b> · Vuelto: <b>S/ {float(venta['vuelto'] or 0):.2f}</b>", normal_style))
     if venta['id_turno']:
-        elements.append(Paragraph(f"Turno de caja: {venta['id_turno']}", normal_style))
+        elements.append(Paragraph(f"Turno de caja: <b>#{venta['id_turno']}</b>", normal_style))
     elements.append(Spacer(1, 8))
 
-    elements.append(Paragraph("¡Gracias por su compra!", ParagraphStyle('Bye', parent=styles['Normal'], fontName='Helvetica-Bold', fontSize=9, alignment=1)))
-    elements.append(Paragraph("Conserve este comprobante para cualquier garantía.", center_style))
+    elements.append(Paragraph("¡Gracias por su preferencia!", ParagraphStyle('Bye', parent=styles['Normal'], fontName='Helvetica-Bold', fontSize=8.8, alignment=1, textColor=blue_dark)))
+    elements.append(Paragraph("Conserve este comprobante para cualquier cambio o garantía.", center_style))
 
     doc.build(elements)
     stream.seek(0)

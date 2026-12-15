@@ -70,3 +70,43 @@ def get_tendencia_ventas(dias: int = 14, db: Session = Depends(get_db)):
     """)
     result = db.execute(query, {"dias": dias}).mappings().all()
     return [TendenciaVentas(fecha=str(row['fecha']), total=float(row['total']), unidades=float(row['unidades'])) for row in result]
+
+
+@router.get("/api/dashboard/metodos-pago")
+def get_metodos_pago(dias: int = 14, db: Session = Depends(get_db)):
+    rows = db.execute(text("""
+        SELECT metodo_pago AS metodo, COUNT(*) AS operaciones, COALESCE(SUM(total), 0) AS total
+        FROM ventas
+        WHERE estado = 'EMITIDA' AND fecha >= DATE_SUB(CURRENT_DATE(), INTERVAL :dias DAY)
+        GROUP BY metodo_pago
+        ORDER BY total DESC
+    """), {"dias": dias}).mappings().all()
+    return [{"metodo": r["metodo"], "operaciones": int(r["operaciones"]), "total": float(r["total"])} for r in rows]
+
+
+@router.get("/api/dashboard/top-productos")
+def get_top_productos(dias: int = 14, limit: int = 5, db: Session = Depends(get_db)):
+    rows = db.execute(text("""
+        SELECT p.id_producto, p.sku, p.nombre,
+               SUM(vd.cantidad) AS unidades,
+               SUM(vd.cantidad * vd.precio_unitario) AS ingresos,
+               SUM(vd.cantidad * (vd.precio_unitario - vd.costo_unitario)) AS utilidad
+        FROM ventas_detalle vd
+        JOIN ventas v ON v.id_venta = vd.id_venta
+        JOIN productos p ON p.id_producto = vd.id_producto
+        WHERE v.estado = 'EMITIDA' AND v.fecha >= DATE_SUB(CURRENT_DATE(), INTERVAL :dias DAY)
+        GROUP BY p.id_producto, p.sku, p.nombre
+        ORDER BY ingresos DESC
+        LIMIT :lim
+    """), {"dias": dias, "lim": limit}).mappings().all()
+    return [
+        {
+            "id_producto": int(r["id_producto"]),
+            "sku": r["sku"],
+            "nombre": r["nombre"],
+            "unidades": float(r["unidades"] or 0),
+            "ingresos": float(r["ingresos"] or 0),
+            "utilidad": float(r["utilidad"] or 0),
+        }
+        for r in rows
+    ]

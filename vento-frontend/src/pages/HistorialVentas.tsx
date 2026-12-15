@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { FileSearch, Search, X } from 'lucide-react';
+import { FileSearch, FileSpreadsheet, FileText, Search, X } from 'lucide-react';
 import { api } from '../lib/axios';
+import { apiError } from '../lib/apiError';
 import { fechaPeru, soles } from '../lib/formato';
 import { useAuthStore } from '../store/authStore';
+import { useUIStore } from '../store/uiStore';
 import VoucherTicket from '../components/ventas/VoucherTicket';
 import type { HistorialVentas as Resultado, VentaDetalle } from '../types/caja';
 
@@ -17,7 +19,38 @@ export default function HistorialVentas() {
   const [filtros, setFiltros] = useState(inicial);
   const [pagina, setPagina] = useState(1);
   const [seleccion, setSeleccion] = useState<number | null>(null);
-  const supervisor = useAuthStore(state => state.user?.rol_nombre !== 'VENTAS');
+  const [exportando, setExportando] = useState<'pdf' | 'excel' | null>(null);
+  const addToast = useUIStore(state => state.addToast);
+  const rol = useAuthStore(state => state.user?.rol_nombre);
+  const supervisor = rol !== 'VENTAS';
+  const puedeExportar = rol === 'ADMINISTRADOR' || rol === 'GERENCIA';
+  const exportarVentas = async (formato: 'pdf' | 'excel') => {
+    setExportando(formato);
+    try {
+      const qParams = Object.fromEntries(
+        Object.entries({
+          fecha_desde: filtros.fecha_desde,
+          fecha_hasta: filtros.fecha_hasta,
+          metodo: filtros.metodo,
+          estado: filtros.estado,
+        }).filter(([, v]) => v !== ''),
+      );
+      const { data } = await api.get(`/reportes/ventas/${formato}`, { responseType: 'blob', params: qParams });
+      const url = URL.createObjectURL(data);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `reporte_ventas.${formato === 'pdf' ? 'pdf' : 'xlsx'}`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      addToast(`Reporte de ventas (${formato.toUpperCase()}) descargado.`, 'success');
+    } catch (error) {
+      addToast(apiError(error, 'No se pudo exportar el reporte de ventas.'), 'error');
+    } finally {
+      setExportando(null);
+    }
+  };
   const ventas = useQuery<Resultado>({ queryKey: ['historial-ventas', filtros, turno, pagina],
     queryFn: async ({ signal }) => (await api.get('/ventas', { signal, params: {
       ...Object.fromEntries(Object.entries(filtros).filter(([, valor]) => valor !== '')), turno_id: turno || undefined, pagina,
@@ -43,7 +76,15 @@ export default function HistorialVentas() {
   }
 
   return <div className="mx-auto max-w-7xl space-y-5">
-    <div><h1 className="flex items-center gap-2 text-2xl font-bold text-slate-800"><FileSearch className="text-blue-600" /> Historial de ventas</h1><p className="mt-1 text-sm text-slate-500">Consulta operaciones, revisa el detalle y vuelve a imprimir sus tickets.{!supervisor && ' Solo se muestran tus ventas.'}</p></div>
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <div><h1 className="flex items-center gap-2 text-2xl font-bold text-slate-800"><FileSearch className="text-blue-600" /> Historial de ventas</h1><p className="mt-1 text-sm text-slate-500">Consulta operaciones, revisa el detalle y vuelve a imprimir sus tickets.{!supervisor && ' Solo se muestran tus ventas.'}</p></div>
+      {puedeExportar && (
+        <div className="flex gap-2">
+          <button type="button" disabled={exportando !== null} onClick={() => void exportarVentas('pdf')} className="inline-flex items-center gap-1.5 rounded-xl bg-red-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-red-700 disabled:opacity-50"><FileText size={15} /> {exportando === 'pdf' ? 'Generando…' : 'Reporte PDF'}</button>
+          <button type="button" disabled={exportando !== null} onClick={() => void exportarVentas('excel')} className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-emerald-700 disabled:opacity-50"><FileSpreadsheet size={15} /> {exportando === 'excel' ? 'Generando…' : 'Reporte Excel'}</button>
+        </div>
+      )}
+    </div>
     {turno && <div className="flex items-center justify-between rounded-xl bg-blue-50 p-3 text-sm text-blue-800"><span>Ventas del turno #{turno}</span><button onClick={() => { setParams({}); setPagina(1); }} className="inline-flex items-center gap-1 font-bold"><X size={15} /> Quitar filtro de turno</button></div>}
     <form onSubmit={e => { e.preventDefault(); setFiltros({ ...form }); setPagina(1); }} className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
